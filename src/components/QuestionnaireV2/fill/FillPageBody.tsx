@@ -42,6 +42,7 @@ import {
   FillOutlineNavProvider,
   FillOutlineOverlay,
 } from "./FillOutlineOverlay";
+import { ResponseTemplatesButton } from "./ResponseTemplatesButton";
 import { ServerErrorsPanel } from "./ServerErrorsPanel";
 import type { FormStore } from "./StoreRegistrar";
 import type { DroppedDraftAnswer } from "./draft/draftMerge";
@@ -546,7 +547,12 @@ export function FillPageBody({
                     headerActions={
                       // The form already holds the answers being edited.
                       editedResponse ? undefined : (
-                        <CopyLastButton subject={subject} />
+                        <>
+                          <CopyLastButton subject={subject} />
+                          <ResponseTemplatesButton
+                            facilityId={subject.facilityId}
+                          />
+                        </>
                       )
                     }
                     frozen={frozen}

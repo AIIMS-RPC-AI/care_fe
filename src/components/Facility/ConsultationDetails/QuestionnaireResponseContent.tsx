@@ -71,7 +71,7 @@ export function QuestionnaireResponseContent({
         <div className="min-w-0 break-words font-medium">
           {(questionResponse.values ?? []).map((entry, index) => (
             <div key={index}>
-              {formatValue(entry.value, question.type)}
+              {formatValue(entry.value, question.type, question.answer_option)}
               {entry.unit && <span className="ml-1">{entry.unit.code}</span>}
               {entry.coding && (
                 <span className="ml-1">

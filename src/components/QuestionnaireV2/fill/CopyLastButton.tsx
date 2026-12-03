@@ -19,11 +19,18 @@ import questionnaireResponseApi from "@/types/questionnaire/questionnaireRespons
 import resourceQuestionnaireResponseApi from "@/types/questionnaire/resourceQuestionnaireResponseApi";
 import type { UserReadMinimal } from "@/types/user/user";
 
+import { CopyLastReviewDialog } from "./CopyLastReviewDialog";
 import {
   applyCopiedResponses,
   canCopyLast,
   copyLastResponses,
+  type CopiedResponses,
 } from "./copyLast";
+import {
+  buildReviewRows,
+  selectCopiedResponses,
+  type CopyReviewRow,
+} from "./copyLastReview";
 import type { FillSubject } from "./subject";
 import { isPatientBound, subjectResourceId } from "./subject";
 
@@ -81,6 +88,11 @@ export function CopyLastButton({ subject }: { subject: FillSubject }) {
   const { questionnaire, frozen } = useFormRenderer();
   const [loading, setLoading] = useState(false);
   const lookup = useRef<AbortController | null>(null);
+  const [review, setReview] = useState<{
+    last: LastResponse;
+    copy: CopiedResponses;
+    rows: CopyReviewRow[];
+  } | null>(null);
 
   useEffect(() => () => lookup.current?.abort(), []);
 
@@ -116,50 +128,22 @@ export function CopyLastButton({ subject }: { subject: FillSubject }) {
         toast.info(t("copy_last_none", { title }));
         return;
       }
-      const { responses, copied, skipped } = copyLastResponses(
+      const copy = copyLastResponses(
         questionnaire.questions,
         last.responses,
         last.questionnaire?.questions,
       );
-      if (!copied) {
+      if (!copy.copied) {
         toast.info(t("copy_last_nothing_to_copy", { title }));
         return;
       }
-      const undo = applyCopiedResponses(store, responses);
-      const author = last.created_by && formatName(last.created_by);
-      const earlierEncounter =
-        subject.type === "encounter" &&
-        !!last.encounter &&
-        last.encounter !== subject.encounterId;
-      toast.success(
-        last.created_date
-          ? t("copy_last_copied_from", {
-              title,
-              date: formatDateTime(last.created_date),
-            })
-          : t("copy_last_copied", { title }),
-        {
-          description: [
-            author &&
-              t(
-                earlierEncounter
-                  ? "copy_last_source_earlier_encounter"
-                  : "copy_last_source",
-                { name: author },
-              ),
-            skipped > 0 && t("copy_last_skipped", { count: skipped }),
-          ]
-            .filter(Boolean)
-            .join(" "),
-          action: {
-            label: t("undo"),
-            onClick: () => {
-              if (!frozenRef.current) undo();
-            },
-          },
-          duration: 10_000,
-        },
+      const rows = buildReviewRows(
+        questionnaire.questions,
+        copy.responses,
+        last.responses,
+        last.created_date,
       );
+      setReview({ last, copy, rows });
     } catch (error) {
       // Leaving the form, or saving it, aborts the lookup without a word.
       if (timedOut) toast.error(t("copy_last_failed", { title }));
@@ -171,21 +155,76 @@ export function CopyLastButton({ subject }: { subject: FillSubject }) {
     }
   };
 
+  const applySelected = (selectedIds: ReadonlySet<string>) => {
+    if (!review) return;
+    setReview(null);
+    if (frozenRef.current) return;
+    const { last, copy } = review;
+    const undo = applyCopiedResponses(
+      store,
+      selectCopiedResponses(copy.responses, selectedIds),
+    );
+    const { skipped } = copy;
+    const author = last.created_by && formatName(last.created_by);
+    const earlierEncounter =
+      subject.type === "encounter" &&
+      !!last.encounter &&
+      last.encounter !== subject.encounterId;
+    toast.success(
+      last.created_date
+        ? t("copy_last_copied_from", {
+            title,
+            date: formatDateTime(last.created_date),
+          })
+        : t("copy_last_copied", { title }),
+      {
+        description: [
+          author &&
+            t(
+              earlierEncounter
+                ? "copy_last_source_earlier_encounter"
+                : "copy_last_source",
+              { name: author },
+            ),
+          skipped > 0 && t("copy_last_skipped", { count: skipped }),
+        ]
+          .filter(Boolean)
+          .join(" "),
+        action: {
+          label: t("undo"),
+          onClick: () => {
+            if (!frozenRef.current) undo();
+          },
+        },
+        duration: 10_000,
+      },
+    );
+  };
+
   return (
-    <Button
-      type="button"
-      variant="outline"
-      size="sm"
-      aria-label={t("copy_last_form", { title })}
-      disabled={frozen || loading}
-      onClick={copyLast}
-    >
-      {loading ? (
-        <Spinner className="size-4 animate-spin" />
-      ) : (
-        <Copy className="size-4" />
+    <>
+      <Button
+        type="button"
+        variant="outline"
+        size="sm"
+        aria-label={t("copy_last_form", { title })}
+        disabled={frozen || loading}
+        onClick={copyLast}
+      >
+        {loading ? (
+          <Spinner className="size-4 animate-spin" />
+        ) : (
+          <Copy className="size-4" />
+        )}
+        {t("copy_last")}
+      </Button>
+      {review && !frozen && (
+        <CopyLastReviewDialog
+          rows={review.rows}
+          onApply={applySelected}
+          onCancel={() => setReview(null)}
+        />
       )}
-      {t("copy_last")}
-    </Button>
+    </>
   );
 }

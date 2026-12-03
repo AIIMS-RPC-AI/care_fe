@@ -31,12 +31,18 @@ import {
  * responses for the live form.
  *
  * Only plain answers are copied. Structured answers are separate records a
- * response does not hold, a read-only answer is not the clinician's to
- * change, and a plugin group's answers are the plugin's to read.
+ * response does not hold, and a read-only answer is not the clinician's to
+ * change. A plugin group's rows are plain answers, so they are copied.
  */
 
+/** A plugin group is an ordinary `group` carrying a `structured_type`; its
+ *  rows are plain answers in `sub_results`, so only other questions with a
+ *  `structured_type` are separate records. */
 function isStructured(question: Question) {
-  return question.type === "structured" || !!question.structured_type;
+  return (
+    question.type === "structured" ||
+    (!!question.structured_type && question.type !== "group")
+  );
 }
 
 /** A repeating group is copied whole, so one holding a question Copy Last
@@ -48,7 +54,9 @@ function isProtected(question: Question) {
 
 /** The questions Copy Last writes, keyed by id the way stored answers are:
  *  non-repeating groups flattened, repeating groups whole. */
-function copyableQuestions(questions: Question[]): Map<string, Question> {
+export function copyableQuestions(
+  questions: Question[],
+): Map<string, Question> {
   const byId = new Map<string, Question>();
   const walk = (list: Question[]) => {
     for (const question of list) {

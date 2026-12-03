@@ -47,7 +47,7 @@ import { usePathname } from "@/lib/router/location";
 import { cn } from "@/lib/utils";
 import { Code } from "@/types/base/code/code";
 import { ResponseValue } from "@/types/questionnaire/form";
-import { Question } from "@/types/questionnaire/question";
+import { AnswerOption, Question } from "@/types/questionnaire/question";
 import {
   QuestionnaireResponse,
   QuestionnaireResponseStatus,
@@ -103,9 +103,12 @@ interface Props {
   presentation?: "default" | "panel";
 }
 
+/** `options` are the question's answer options: a choice shows the option's
+ *  display label when it has one, else the stored value. */
 export function formatValue(
   value: ResponseValue["value"],
   type: string,
+  options?: AnswerOption[],
 ): string {
   if (value === undefined || value === null || value === "") return "";
 
@@ -134,6 +137,11 @@ export function formatValue(
         : t("no");
     case "time":
       return value.toString().slice(0, 5);
+    case "choice":
+      return (
+        options?.find((option) => option.value === value)?.display ||
+        value.toString()
+      );
     default:
       return value.toString();
   }
@@ -203,7 +211,11 @@ function ResponseRows({
                 {values.map((val, idx) => (
                   <React.Fragment key={idx}>
                     {idx > 0 && ", "}
-                    {formatValue(val.value, question.type)}
+                    {formatValue(
+                      val.value,
+                      question.type,
+                      question.answer_option,
+                    )}
                     {val.unit && (
                       <span className="ml-1 font-normal text-gray-600">
                         {val.unit.code}
@@ -253,7 +265,11 @@ function ResponseRows({
               {values.map((val, idx) => (
                 <React.Fragment key={idx}>
                   {idx > 0 && ", "}
-                  {formatValue(val.value, question.type)}
+                  {formatValue(
+                    val.value,
+                    question.type,
+                    question.answer_option,
+                  )}
                   {val.unit && (
                     <span className="ml-1 font-normal text-gray-600">
                       {val.unit.code}
