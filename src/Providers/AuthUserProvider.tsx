@@ -210,6 +210,23 @@ export default function AuthUserProvider({ children }: Props) {
     }
   }, []);
 
+  /** Store a freshly issued token pair and load the user behind it. */
+  const startSession = useCallback(
+    async (tokens: JwtTokenObtainPair) => {
+      setAccessToken(tokens.access);
+      localStorage.setItem(LocalStorageKeys.accessToken, tokens.access);
+      localStorage.setItem(LocalStorageKeys.refreshToken, tokens.refresh);
+      // Credentials are accepted — a draft left at the login form by a
+      // DIFFERENT account (e.g. a session expiry on a shared machine)
+      // must not survive into this session. A draft belonging to the
+      // account that just signed in is the recovery case this feature
+      // exists for, so it must survive.
+      await clearOtherUsersDrafts();
+      await queryClient.invalidateQueries({ queryKey: ["currentUser"] });
+    },
+    [setAccessToken, clearOtherUsersDrafts, queryClient],
+  );
+
   const { mutateAsync: signIn, isPending: isAuthenticating } = useMutation({
     mutationFn: mutate(authApi.login),
     onSuccess: async (data: LoginResponse) => {
@@ -229,17 +246,7 @@ export default function AuthUserProvider({ children }: Props) {
       }
 
       if (isJwtTokenResponse(data)) {
-        setAccessToken(data.access);
-        localStorage.setItem(LocalStorageKeys.accessToken, data.access);
-        localStorage.setItem(LocalStorageKeys.refreshToken, data.refresh);
-        // Credentials are accepted — a draft left at the login form by a
-        // DIFFERENT account (e.g. a session expiry on a shared machine)
-        // must not survive into this session. A draft belonging to the
-        // account that just signed in is the recovery case this feature
-        // exists for, so it must survive.
-        await clearOtherUsersDrafts();
-
-        await queryClient.invalidateQueries({ queryKey: ["currentUser"] });
+        await startSession(data);
         if (path === "/" || path === "/login") {
           navigate({ href: getRedirectOr("/") });
         }
@@ -247,20 +254,26 @@ export default function AuthUserProvider({ children }: Props) {
     },
   });
 
+  /**
+   * Sign in with a token pair the backend already issued, for example by a
+   * plugin's login provider after an external (SSO) sign-in.
+   */
+  const signInWithTokens = useCallback(
+    async (tokens: JwtTokenObtainPair, redirectTo?: string) => {
+      queryClient.invalidateQueries({ queryKey: ["enabled-plugins"] });
+      await startSession(tokens);
+      navigate({ href: redirectTo ?? getRedirectOr("/") });
+    },
+    [startSession, queryClient],
+  );
+
   const { mutateAsync: verifyMFA, isPending: isVerifyingMFA } = useMutation({
     mutationFn: mutate(authApi.mfa.login),
     onSuccess: async (data: JwtTokenObtainPair) => {
       localStorage.removeItem("mfa_temp_token");
-
-      setAccessToken(data.access);
-      localStorage.setItem(LocalStorageKeys.accessToken, data.access);
-      localStorage.setItem(LocalStorageKeys.refreshToken, data.refresh);
-      // Same rule as the direct JWT success branch above — the 2FA step
-      // just completed, so this is the first point credentials are fully
-      // accepted.
-      await clearOtherUsersDrafts();
-
-      await queryClient.invalidateQueries({ queryKey: ["currentUser"] });
+      // The 2FA step just completed, so this is the first point credentials
+      // are fully accepted.
+      await startSession(data);
       navigate({ href: getRedirectOr("/") });
     },
   });
@@ -359,6 +372,7 @@ export default function AuthUserProvider({ children }: Props) {
   const contextValue = useMemo(
     () => ({
       signIn,
+      signInWithTokens,
       signOut,
       endSessionKeepingDrafts,
       verifyMFA,
@@ -371,6 +385,7 @@ export default function AuthUserProvider({ children }: Props) {
     }),
     [
       signIn,
+      signInWithTokens,
       signOut,
       endSessionKeepingDrafts,
       verifyMFA,

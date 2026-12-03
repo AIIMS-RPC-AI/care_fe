@@ -10,6 +10,7 @@ import { PasswordInput } from "@/components/ui/input-password";
 import { Spinner } from "@/components/ui/spinner";
 
 import { AuthCard } from "@/components/Auth/AuthCard";
+import { PluginLoginProviders } from "@/components/Auth/PluginLoginProviders";
 
 import { useAuthContext } from "@/hooks/useAuthUser";
 
@@ -145,6 +146,7 @@ export function StaffLoginForm({
           </Button>
         </div>
       </form>
+      <PluginLoginProviders />
     </AuthCard>
   );
 }

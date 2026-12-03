@@ -1,6 +1,7 @@
 import { createContext, useContext } from "react";
 
 import {
+  JwtTokenObtainPair,
   LoginRequest,
   LoginResponse,
   MfaLoginRequest,
@@ -11,6 +12,11 @@ import { CurrentUserRead } from "@/types/user/user";
 export interface AuthContextType {
   user: CurrentUserRead | undefined;
   signIn: (creds: LoginRequest) => Promise<LoginResponse>;
+  /** Start a session from a token pair the backend issued (plugin login providers). */
+  signInWithTokens: (
+    tokens: JwtTokenObtainPair,
+    redirectTo?: string,
+  ) => Promise<void>;
   verifyMFA: (data: MfaLoginRequest) => Promise<LoginResponse>;
   isAuthenticating: boolean;
   isVerifyingMFA: boolean;

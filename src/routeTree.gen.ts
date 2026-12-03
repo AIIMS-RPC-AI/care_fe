@@ -33,6 +33,7 @@ import { Route as AppUserIndexRouteImport } from "./routes/_app/user.index";
 import { Route as AppUserTabRouteImport } from "./routes/_app/user.$tab";
 import { Route as PublicFacilityIdRouteImport } from "./routes/_public/facility.$id";
 import { Route as PublicPassword_resetTokenRouteImport } from "./routes/_public/password_reset.$token";
+import { Route as PublicPublicSplatRouteImport } from "./routes/_public/public.$";
 import { Route as PatientIdChar123TabChar125RouteImport } from "./routes/patient.$id.{-$tab}";
 import { Route as ReferralsReferralIdIndexRouteImport } from "./routes/referrals.$referralId.index";
 import { Route as ReferralsReferralIdRespondRouteImport } from "./routes/referrals.$referralId.respond";
@@ -480,6 +481,11 @@ const PublicPassword_resetTokenRoute =
     path: "/password_reset/$token",
     getParentRoute: () => PublicRoute,
   } as any);
+const PublicPublicSplatRoute = PublicPublicSplatRouteImport.update({
+  id: "/public/$",
+  path: "/public/$",
+  getParentRoute: () => PublicRoute,
+} as any);
 const PatientIdChar123TabChar125Route =
   PatientIdChar123TabChar125RouteImport.update({
     id: "/patient/$id/{-$tab}",
@@ -2692,6 +2698,7 @@ export interface FileRoutesByFullPath {
   "/user/$tab": typeof AppUserTabRoute;
   "/facility/$id": typeof PublicFacilityIdRoute;
   "/password_reset/$token": typeof PublicPassword_resetTokenRoute;
+  "/public/$": typeof PublicPublicSplatRoute;
   "/patient/$id/{-$tab}": typeof PatientIdChar123TabChar125Route;
   "/referrals/$referralId/respond": typeof ReferralsReferralIdRespondRoute;
   "/facility/": typeof AppFacilityIndexRoute;
@@ -3042,6 +3049,7 @@ export interface FileRoutesByTo {
   "/user/$tab": typeof AppUserTabRoute;
   "/facility/$id": typeof PublicFacilityIdRoute;
   "/password_reset/$token": typeof PublicPassword_resetTokenRoute;
+  "/public/$": typeof PublicPublicSplatRoute;
   "/patient/$id/{-$tab}": typeof PatientIdChar123TabChar125Route;
   "/referrals/$referralId/respond": typeof ReferralsReferralIdRespondRoute;
   "/facility": typeof AppFacilityIndexRoute;
@@ -3373,6 +3381,7 @@ export interface FileRoutesById {
   "/_app/user/$tab": typeof AppUserTabRoute;
   "/_public/facility/$id": typeof PublicFacilityIdRoute;
   "/_public/password_reset/$token": typeof PublicPassword_resetTokenRoute;
+  "/_public/public/$": typeof PublicPublicSplatRoute;
   "/patient/$id/{-$tab}": typeof PatientIdChar123TabChar125Route;
   "/referrals/$referralId/respond": typeof ReferralsReferralIdRespondRoute;
   "/_app/facility/": typeof AppFacilityIndexRoute;
@@ -3725,6 +3734,7 @@ export interface FileRouteTypes {
     | "/user/$tab"
     | "/facility/$id"
     | "/password_reset/$token"
+    | "/public/$"
     | "/patient/$id/{-$tab}"
     | "/referrals/$referralId/respond"
     | "/facility/"
@@ -4075,6 +4085,7 @@ export interface FileRouteTypes {
     | "/user/$tab"
     | "/facility/$id"
     | "/password_reset/$token"
+    | "/public/$"
     | "/patient/$id/{-$tab}"
     | "/referrals/$referralId/respond"
     | "/facility"
@@ -4405,6 +4416,7 @@ export interface FileRouteTypes {
     | "/_app/user/$tab"
     | "/_public/facility/$id"
     | "/_public/password_reset/$token"
+    | "/_public/public/$"
     | "/patient/$id/{-$tab}"
     | "/referrals/$referralId/respond"
     | "/_app/facility/"
@@ -4918,6 +4930,13 @@ declare module "@tanstack/react-router" {
       path: "/password_reset/$token";
       fullPath: "/password_reset/$token";
       preLoaderRoute: typeof PublicPassword_resetTokenRouteImport;
+      parentRoute: typeof PublicRoute;
+    };
+    "/_public/public/$": {
+      id: "/_public/public/$";
+      path: "/public/$";
+      fullPath: "/public/$";
+      preLoaderRoute: typeof PublicPublicSplatRouteImport;
       parentRoute: typeof PublicRoute;
     };
     "/patient/$id/{-$tab}": {
@@ -8470,6 +8489,7 @@ interface PublicRouteChildren {
   PublicLoginRoute: typeof PublicLoginRoute;
   PublicFacilityIdRoute: typeof PublicFacilityIdRoute;
   PublicPassword_resetTokenRoute: typeof PublicPassword_resetTokenRoute;
+  PublicPublicSplatRoute: typeof PublicPublicSplatRoute;
   PublicFacilityFacilityIdAppointmentsStaffIdOtpPageRoute: typeof PublicFacilityFacilityIdAppointmentsStaffIdOtpPageRoute;
 }
 
@@ -8481,6 +8501,7 @@ const PublicRouteChildren: PublicRouteChildren = {
   PublicLoginRoute: PublicLoginRoute,
   PublicFacilityIdRoute: PublicFacilityIdRoute,
   PublicPassword_resetTokenRoute: PublicPassword_resetTokenRoute,
+  PublicPublicSplatRoute: PublicPublicSplatRoute,
   PublicFacilityFacilityIdAppointmentsStaffIdOtpPageRoute:
     PublicFacilityFacilityIdAppointmentsStaffIdOtpPageRoute,
 };

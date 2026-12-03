@@ -289,9 +289,25 @@ export type PluginOverride = {
 type SupportedPluginExtensions =
   "DoctorConnectButtons" | "PatientExternalRegistration";
 
+/**
+ * A sign-in option on the staff login card, such as "Sign in with SSO".
+ * The component renders its own button and starts the external flow; once the
+ * backend issues CARE tokens, it calls `signInWithTokens` on the auth context.
+ */
+export type PluginLoginProvider = {
+  id: string;
+  component: LazyComponent<React.FC>;
+};
+
 export type PluginManifest = {
   plugin: string;
   routes?: AppRoutes;
+  /**
+   * Pages for signed-out users, such as an SSO callback. Paths must start
+   * with `/public/`; the router shows a spinner there until manifests load.
+   */
+  publicRoutes?: AppRoutes;
+  loginProviders?: readonly PluginLoginProvider[];
   extends?: readonly SupportedPluginExtensions[];
   navItems?: NavigationLink[];
   billingNavItems?: NavigationLink[];

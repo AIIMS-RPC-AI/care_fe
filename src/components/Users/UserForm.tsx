@@ -137,10 +137,12 @@ export default function UserForm({
             .string()
             .min(4, t("field_required"))
             .max(16, t("username_not_valid"))
-            .regex(/^[a-z0-9_-]*$/, t("username_not_valid"))
+            // Dots too: SSO usernames such as "firstname.lastname" (matches the
+            // backend's UsernameValidator).
+            .regex(/^[a-z0-9._-]*$/, t("username_not_valid"))
             .regex(/^[a-z0-9].*[a-z0-9]$/, t("username_not_valid"))
             .refine(
-              (val) => !val.match(/(?:[_-]{2,})/),
+              (val) => !val.match(/(?:[._-]{2,})/),
               t("username_not_valid"),
             ),
       password_setup_method: z.enum(["immediate", "email"]).optional(),
