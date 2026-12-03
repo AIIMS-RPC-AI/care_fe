@@ -2,6 +2,7 @@ import { z } from "zod";
 
 import {
   paginationSearch,
+  searchBoolean,
   searchDate,
   searchEnum,
   searchString,
@@ -72,6 +73,8 @@ export const diagnosticReportListSearch = z.object({
 export const plotsSearch = z.object({
   /** The id of a plot in the plots config. */
   plot: searchString(),
+  /** `true` charts the patient's observations across all visits. */
+  allVisits: searchBoolean(),
 });
 
 /** The responses tab, of an encounter or in the patient history. */

@@ -72,6 +72,9 @@ const resolveApiUrl = (): string => {
 
 const careConfig = {
   apiUrl: resolveApiUrl(),
+  appTitle: env.REACT_APP_TITLE || "Care",
+  // "Generate from PDF" needs the vg_care_ai backend plug.
+  vgAiDraft: env.REACT_VG_AI_DRAFT === "true",
   sbomBaseUrl: env.REACT_SBOM_BASE_URL || "https://sbom.ohc.network",
   urls: {
     ohcn: env.REACT_OHCN_URL || "https://ohc.network?ref=care",

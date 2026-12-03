@@ -9,6 +9,8 @@ import {
   FileText,
   FileVideo,
   FolderOpen,
+  LayoutGrid,
+  List,
   LucideIcon,
   Pencil,
   Play,
@@ -35,6 +37,7 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
+import { Field, FieldLabel } from "@/components/ui/field";
 import {
   Frame,
   FrameFooter,
@@ -46,6 +49,13 @@ import {
   InputGroupAddon,
   InputGroupInput,
 } from "@/components/ui/input-group";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   Table,
@@ -61,7 +71,11 @@ import Pagination from "@/components/Common/Pagination";
 import { ArchivedBadge } from "@/components/Files/ArchivedBadge";
 import ArchivedFileDialog from "@/components/Files/ArchivedFileDialog";
 import AudioPlayerDialog from "@/components/Files/AudioPlayerDialog";
-import { ArchiveStatusFilter } from "@/components/Files/FileFilters";
+import {
+  ArchiveStatusFilter,
+  CategoryFilter,
+} from "@/components/Files/FileFilters";
+import { FileGallery } from "@/components/Files/FileGallery";
 import FileUploadDialog from "@/components/Files/FileUploadDialog";
 import FileUploadDropdown from "@/components/Files/FileUploadDropdown";
 
@@ -80,8 +94,10 @@ import { PatientRead } from "@/types/emr/patient/patient";
 import {
   BACKEND_ALLOWED_EXTENSIONS,
   FILE_EXTENSIONS,
+  FileCategory,
   FileReadMinimal,
   FileType,
+  UPLOADABLE_FILE_CATEGORIES,
 } from "@/types/files/file";
 import fileApi from "@/types/files/fileApi";
 
@@ -106,6 +122,8 @@ const FILE_TYPE_ICONS: Record<
 };
 
 const PAGE_SIZE = 15;
+// Groups are built per page, so the gallery loads more files at a time.
+const GALLERY_PAGE_SIZE = 24;
 
 export const FilesPage = ({
   type,
@@ -128,6 +146,11 @@ export const FilesPage = ({
     limit: PAGE_SIZE,
   });
   const page = Number(qParams.page) || 1;
+  const isGallery = qParams.view === "gallery";
+  const pageSize = isGallery ? GALLERY_PAGE_SIZE : PAGE_SIZE;
+  const [uploadCategory, setUploadCategory] = useState(
+    FileCategory.UNSPECIFIED,
+  );
 
   const { canViewClinicalData } = getPermissions(
     hasPermission,
@@ -147,9 +170,10 @@ export const FilesPage = ({
     associating_id: associatingId,
     name: qParams.name || undefined,
     is_archived: qParams.is_archived,
+    file_category: qParams.file_category || undefined,
     ordering: "-created_date",
-    limit: PAGE_SIZE,
-    offset: (page - 1) * PAGE_SIZE,
+    limit: pageSize,
+    offset: (page - 1) * pageSize,
   };
 
   const { data: files, isLoading: filesLoading } = useQuery({
@@ -175,6 +199,7 @@ export const FilesPage = ({
   const fileUpload = useFileUpload({
     type: type,
     multiple: true,
+    category: uploadCategory,
     allowedExtensions: BACKEND_ALLOWED_EXTENSIONS,
     allowNameFallback: false,
     compress: false,
@@ -195,10 +220,14 @@ export const FilesPage = ({
   useEffect(() => {
     if (!openUploadDialog) {
       fileUpload.clearFiles();
+      setUploadCategory(FileCategory.UNSPECIFIED);
     }
   }, [openUploadDialog]);
 
-  const isFiltered = !!qParams.name || qParams.is_archived !== undefined;
+  const isFiltered =
+    !!qParams.name ||
+    qParams.is_archived !== undefined ||
+    !!qParams.file_category;
   const totalCount = files?.count ?? 0;
 
   return (
@@ -228,7 +257,30 @@ export const FilesPage = ({
         fileUpload={fileUpload}
         associatingId={associatingId}
         type={type}
-      />
+      >
+        <Field>
+          <FieldLabel htmlFor="upload-file-category">
+            {t("category")}
+          </FieldLabel>
+          <Select
+            value={uploadCategory}
+            onValueChange={(value) => setUploadCategory(value as FileCategory)}
+          >
+            <SelectTrigger id="upload-file-category">
+              <SelectValue>
+                {(value: string) => t(`file_category__${value}`)}
+              </SelectValue>
+            </SelectTrigger>
+            <SelectContent>
+              {UPLOADABLE_FILE_CATEGORIES.map((category) => (
+                <SelectItem key={category} value={category}>
+                  {t(`file_category__${category}`)}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </Field>
+      </FileUploadDialog>
 
       <Frame spacing="sm" className="min-w-0">
         <FrameHeader className="flex-row flex-wrap items-center gap-2">
@@ -249,11 +301,33 @@ export const FilesPage = ({
             value={qParams.is_archived}
             onChange={(is_archived) => updateQuery({ is_archived })}
           />
-          {canEdit && (
-            <div className="ml-auto">
-              <FileUploadDropdown fileUpload={fileUpload} />
+          <CategoryFilter
+            value={qParams.file_category}
+            onChange={(file_category) => updateQuery({ file_category })}
+          />
+          <div className="ml-auto flex items-center gap-2">
+            <div className="flex gap-1" role="group" aria-label={t("view")}>
+              <Button
+                variant={isGallery ? "outline" : "primary"}
+                size="icon-sm"
+                aria-label={t("list")}
+                aria-pressed={!isGallery}
+                onClick={() => updateQuery({ view: undefined })}
+              >
+                <List />
+              </Button>
+              <Button
+                variant={isGallery ? "primary" : "outline"}
+                size="icon-sm"
+                aria-label={t("gallery")}
+                aria-pressed={isGallery}
+                onClick={() => updateQuery({ view: "gallery" })}
+              >
+                <LayoutGrid />
+              </Button>
             </div>
-          )}
+            {canEdit && <FileUploadDropdown fileUpload={fileUpload} />}
+          </div>
         </FrameHeader>
 
         <FramePanel className="min-w-0 overflow-hidden p-0 **:data-[slot=table-container]:rounded-none **:data-[slot=table-container]:border-0">
@@ -283,6 +357,14 @@ export const FilesPage = ({
                 </EmptyDescription>
               </EmptyHeader>
             </Empty>
+          ) : isGallery ? (
+            <FileGallery
+              files={files.results}
+              type={type}
+              associatingId={associatingId}
+              encounterDate={encounter?.period?.start}
+              onOpen={(file) => fileManager.viewFile(file, associatingId)}
+            />
           ) : (
             <Table className="table-fixed">
               <TableHeader>
@@ -451,16 +533,16 @@ export const FilesPage = ({
           <FrameFooter className="flex-row flex-wrap items-center justify-between gap-3">
             <p className="text-xs text-muted-foreground">
               {t("files_result_range", {
-                start: (page - 1) * PAGE_SIZE + 1,
-                end: Math.min(page * PAGE_SIZE, totalCount),
+                start: (page - 1) * pageSize + 1,
+                end: Math.min(page * pageSize, totalCount),
                 total: totalCount,
               })}
             </p>
-            {totalCount > PAGE_SIZE && (
+            {totalCount > pageSize && (
               <Pagination
                 data={{ totalCount }}
                 cPage={page}
-                defaultPerPage={PAGE_SIZE}
+                defaultPerPage={pageSize}
                 onChange={(page) => updatePage(page)}
                 className=""
               />

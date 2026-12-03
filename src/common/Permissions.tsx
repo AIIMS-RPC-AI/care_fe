@@ -64,6 +64,10 @@ export const PERMISSION_ARCHIVE_QUESTIONNAIRE = "can_archive_questionnaire";
 export const PERMISSION_READ_QUESTIONNAIRE = "can_read_questionnaire";
 export const PERMISSION_SUBMIT_QUESTIONNAIRE = "can_submit_questionnaire";
 export const PERMISSION_MANAGE_QUESTIONNAIRE = "can_manage_questionnaire";
+// Added by the vg_care_qgov plugin (questionnaire governance).
+export const PERMISSION_EDIT_QUESTIONNAIRE_DRAFT =
+  "can_edit_questionnaire_draft";
+export const PERMISSION_PUBLISH_QUESTIONNAIRE = "can_publish_questionnaire";
 
 // ValueSet Permissions
 export const PERMISSION_WRITE_VALUESET = "can_write_valueset";
@@ -254,6 +258,10 @@ export interface Permissions {
   canSubmitQuestionnaire: boolean;
   /** Permission slug: "can_manage_questionnaire" */
   canManageQuestionnaire: boolean;
+  /** Permission slug: "can_edit_questionnaire_draft" (vg_care_qgov) */
+  canEditQuestionnaireDraft: boolean;
+  /** Permission slug: "can_publish_questionnaire" (vg_care_qgov) */
+  canPublishQuestionnaire: boolean;
 
   // ValueSet Permissions
   /** Permission slug: "can_write_valueset" */
@@ -511,6 +519,14 @@ export function getPermissions(
     ),
     canManageQuestionnaire: hasPermission(
       PERMISSION_MANAGE_QUESTIONNAIRE,
+      permissions,
+    ),
+    canEditQuestionnaireDraft: hasPermission(
+      PERMISSION_EDIT_QUESTIONNAIRE_DRAFT,
+      permissions,
+    ),
+    canPublishQuestionnaire: hasPermission(
+      PERMISSION_PUBLISH_QUESTIONNAIRE,
       permissions,
     ),
 

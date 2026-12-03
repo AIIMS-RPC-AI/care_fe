@@ -1,3 +1,4 @@
+import careConfig from "@careConfig";
 import { useQuery } from "@tanstack/react-query";
 import {
   Archive,
@@ -7,6 +8,7 @@ import {
   NotepadTextDashed,
   Plus,
   Search,
+  Sparkles,
   Upload,
 } from "lucide-react";
 import { useState } from "react";
@@ -47,6 +49,9 @@ import questionnaireApi from "@/types/questionnaire/questionnaireApi";
 import query from "@/Utils/request/query";
 
 import { ButtonHrefLink } from "@/components/Common/ButtonHrefLink";
+import { ImportedQuestionnaire } from "@/components/QuestionnaireV2/shared/questionnaireImport";
+
+import { GenerateFromPdfDialog } from "./GenerateFromPdfDialog";
 import { ImportQuestionnaireDialog } from "./ImportQuestionnaireDialog";
 
 const STATUS_TAB_ICONS: Record<QuestionStatus, React.ReactNode> = {
@@ -69,6 +74,8 @@ export function QuestionnaireListPage({
 }) {
   const { t } = useTranslation();
   const [importOpen, setImportOpen] = useState(false);
+  const [generateOpen, setGenerateOpen] = useState(false);
+  const [aiDraft, setAiDraft] = useState<ImportedQuestionnaire>();
   const { canWrite: canWriteQuestionnaire, isLoading: isPermissionLoading } =
     useCanWriteQuestionnaire(scope);
   const { qParams, updateQuery, Pagination, resultsPerPage } = useFilters({
@@ -155,6 +162,12 @@ export function QuestionnaireListPage({
               <Upload className="size-4" />
               {t("import_questionnaire")}
             </Button>
+            {careConfig.vgAiDraft && scope.authContext === "facility" && (
+              <Button variant="outline" onClick={() => setGenerateOpen(true)}>
+                <Sparkles className="size-4" />
+                {t("generate_from_pdf")}
+              </Button>
+            )}
             <ButtonHrefLink href={`${scope.basePath}/new`}>
               <Plus className="mr-2 size-4" />
               {t("create_questionnaire")}
@@ -271,11 +284,26 @@ export function QuestionnaireListPage({
           ))}
         </div>
       )}
-      {canWriteQuestionnaire && importOpen && (
+      {canWriteQuestionnaire && (importOpen || aiDraft) && (
         <ImportQuestionnaireDialog
           scope={scope}
           open
-          onOpenChange={setImportOpen}
+          initial={aiDraft}
+          onOpenChange={(open) => {
+            setImportOpen(open);
+            if (!open) setAiDraft(undefined);
+          }}
+        />
+      )}
+      {canWriteQuestionnaire && generateOpen && (
+        <GenerateFromPdfDialog
+          scope={scope}
+          open
+          onOpenChange={setGenerateOpen}
+          onGenerated={(draft) => {
+            setGenerateOpen(false);
+            setAiDraft(draft);
+          }}
         />
       )}
       <div className="flex justify-center">

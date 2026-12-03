@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 
+import { Checkbox } from "@/components/ui/checkbox";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 import { ObservationVisualizer } from "@/components/Common/Charts/ObservationChart";
@@ -17,7 +18,12 @@ export const EncounterPlotsTab = () => {
   const { t } = useTranslation();
   const [qParams, setQParams] = useScopedQueryParams(plotsSearch);
 
-  const { patientId, selectedEncounterId: encounterId } = useEncounter();
+  const { patientId, selectedEncounterId, canReadPatientHistory } =
+    useEncounter();
+  // Readers limited to this encounter cannot list patient-wide observations.
+  const canToggleScope = canReadPatientHistory !== false;
+  const allVisits = canToggleScope && !!qParams.allVisits;
+  const encounterId = allVisits ? undefined : selectedEncounterId;
 
   const plotColumns = useBreakpoints({ default: 1, lg: 2 });
 
@@ -35,6 +41,20 @@ export const EncounterPlotsTab = () => {
 
   return (
     <div className="mt-2">
+      {canToggleScope && (
+        <div className="mb-2 flex items-center justify-end gap-2 text-sm">
+          <Checkbox
+            id="plots-all-visits"
+            checked={allVisits}
+            onCheckedChange={(checked) =>
+              setQParams({ allVisits: checked === true }, { overwrite: false })
+            }
+          />
+          <label htmlFor="plots-all-visits" className="cursor-pointer">
+            {t("all_visits")}
+          </label>
+        </div>
+      )}
       <Tabs
         value={currentTab.id}
         onValueChange={(value) =>

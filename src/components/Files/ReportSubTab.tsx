@@ -62,6 +62,7 @@ import useFilters from "@/hooks/useFilters";
 import useReportManager from "@/hooks/useReportManager";
 import { fileListSearch } from "@/lib/router/search/patient";
 
+import { PLUGIN_Component } from "@/PluginEngine";
 import { formatDateTime } from "@/Utils/utils";
 import { navigate } from "@/lib/router/navigate";
 import { useCurrentFacilitySilently } from "@/pages/Facility/utils/useCurrentFacility";
@@ -288,6 +289,17 @@ export function ReportSubTab({
                                 />
                               )}
                             </div>
+                            {report.report_type ===
+                              ReportType.DISCHARGE_SUMMARY && (
+                              <PLUGIN_Component
+                                __name="FileActions"
+                                resourceType="report_upload"
+                                resourceId={report.id}
+                                category={report.report_type}
+                                encounterId={report.associating_id}
+                                className="relative z-10 mt-1"
+                              />
+                            )}
                             <div className="mt-0.5 flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground md:hidden">
                               {report.is_archived && (
                                 <ArchivedBadge

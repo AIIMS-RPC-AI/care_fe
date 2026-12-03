@@ -51,6 +51,8 @@ interface ImportQuestionnaireDialogProps {
   scope: QuestionnaireScope;
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  /** A ready-parsed definition (e.g. an AI draft) to review instead of picking a file. */
+  initial?: ImportedQuestionnaire;
 }
 
 interface ImportIdentityValues {
@@ -63,18 +65,33 @@ export function ImportQuestionnaireDialog({
   scope,
   open,
   onOpenChange,
+  initial,
 }: ImportQuestionnaireDialogProps) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
-  const [pending, setPending] = useState<ImportedQuestionnaire | null>(null);
-  const [fileError, setFileError] = useState<string>();
+  const initialAllowed =
+    !initial ||
+    SUBJECT_TYPES_FOR_CONTEXT[scope.authContext].includes(initial.subject_type);
+  const [pending, setPending] = useState<ImportedQuestionnaire | null>(
+    initialAllowed ? (initial ?? null) : null,
+  );
+  const [fileError, setFileError] = useState<string | undefined>(
+    initial && !initialAllowed
+      ? t("import_questionnaire_subject_unavailable", {
+          subject: t(initial.subject_type),
+        })
+      : undefined,
+  );
   const schema = useMemo(
     () => questionnaireBasicSchema(t).pick({ title: true, slug: true }),
     [t],
   );
   const form = useForm<ImportIdentityValues>({
     resolver: zodResolver(schema),
-    defaultValues: { title: "", slug: "" },
+    defaultValues: {
+      title: pending?.title ?? "",
+      slug: pending?.slug ?? "",
+    },
   });
 
   const { mutate: create, isPending } = useMutation({

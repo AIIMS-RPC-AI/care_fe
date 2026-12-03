@@ -10,8 +10,11 @@ import {
 
 import { Avatar } from "@/components/Common/Avatar";
 
+import { pivotObservations } from "@/components/Common/Charts/pivotObservations";
+
 import { useInfiniteList } from "@/hooks/useInfiniteList";
 import { Code } from "@/types/base/code/code";
+import { ObservationListRead } from "@/types/emr/observation/observation";
 import observationApi from "@/types/emr/observation/observationApi";
 import query from "@/Utils/request/query";
 import { formatName } from "@/Utils/utils";
@@ -32,6 +35,13 @@ const formatDate = (dateString: string) => {
   const year = date.getFullYear();
   return `${hours}:${minutes} ${day}/${month}/${year}`;
 };
+
+const formatValue = (observation?: ObservationListRead) =>
+  observation?.value.value
+    ? [observation.value.value, observation.value.unit?.display]
+        .filter(Boolean)
+        .join(" ")
+    : "-";
 
 export const ObservationHistoryTable = ({
   patientId,
@@ -75,6 +85,45 @@ export const ObservationHistoryTable = ({
     );
   }
 
+  if (codes.length > 1) {
+    // One row per reading time, one column per code (e.g. OD | OS side by side).
+    return (
+      <div className="max-h-[400px] overflow-auto">
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>{t("time")}</TableHead>
+              {codes.map((c) => (
+                <TableHead key={c.code}>{c.display || c.code}</TableHead>
+              ))}
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {pivotObservations(data.results, codes).map((row) => (
+              <TableRow key={row.effectiveDatetime}>
+                <TableCell>{formatDate(row.effectiveDatetime)}</TableCell>
+                {codes.map((c) => (
+                  <TableCell key={c.code}>
+                    {formatValue(row.cells[c.code])}
+                  </TableCell>
+                ))}
+              </TableRow>
+            ))}
+            {hasNextPage && (
+              <TableRow ref={ref}>
+                <TableCell colSpan={codes.length + 1}>
+                  <div className="flex justify-center p-4">
+                    <Skeleton className="h-4 w-[100px]" />
+                  </div>
+                </TableCell>
+              </TableRow>
+            )}
+          </TableBody>
+        </Table>
+      </div>
+    );
+  }
+
   return (
     <div className="max-h-[400px] overflow-auto">
       <Table>
@@ -100,7 +149,7 @@ export const ObservationHistoryTable = ({
                   {codes.find((c) => c.code === observation.main_code?.code)
                     ?.display || observation.main_code?.code}
                 </TableCell>
-                <TableCell>{observation.value.value || "-"}</TableCell>
+                <TableCell>{formatValue(observation)}</TableCell>
                 <TableCell>
                   <div className="flex items-center gap-2">
                     <Avatar name={name} className="size-6" />

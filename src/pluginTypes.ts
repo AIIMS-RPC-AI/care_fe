@@ -15,6 +15,10 @@ import {
 } from "@/types/emr/patient/patient";
 import { FacilityRead } from "@/types/facility/facility";
 import { PlugConfigMeta } from "@/types/plugConfig";
+import type {
+  QuestionnaireRead,
+  QuestionnaireUpdate,
+} from "@/types/questionnaire/questionnaire";
 import { UserRead, UserReadMinimal } from "@/types/user/user";
 import type { JSONSchema2020 } from "@/Utils/schema/types";
 import { ComponentType, LazyExoticComponent, ReactNode } from "react";
@@ -169,6 +173,49 @@ export type UserProfileSectionsComponentType = React.FC<{
   className?: string;
 }>;
 
+/** Rendered on the read-only view of one questionnaire response. */
+export type QuestionnaireResponseActionsComponentType = React.FC<{
+  responseId: string;
+  patientId: string;
+  encounterId: string | null;
+  questionnaireSlug: string;
+  className?: string;
+}>;
+
+/**
+ * Rendered on a row of the encounter's generated reports list.
+ * `resourceType` names the backend model of the row (`report_upload` for a
+ * generated report, `file_upload` for an uploaded file) and `category` is its
+ * report type or file category.
+ */
+export type FileActionsComponentType = React.FC<{
+  resourceType: "file_upload" | "report_upload";
+  resourceId: string;
+  category: string;
+  encounterId: string;
+  className?: string;
+}>;
+
+/**
+ * Rendered in the questionnaire studio's top bar instead of the Save Changes
+ * button. Render `saveButton` to keep the default, or replace it.
+ * `submitBody(submit)` runs Save's validation and hands the PUT body to
+ * `submit` instead of saving it; call `onSubmitted` once `submit` succeeded to
+ * clear the draft.
+ */
+export type QuestionnaireStudioActionsComponentType = React.FC<{
+  questionnaireId: string;
+  status: QuestionnaireRead["status"];
+  internalRevision: number;
+  dirty: boolean;
+  isSaving: boolean;
+  saveButton: React.ReactNode;
+  submitBody: (
+    submit: (body: QuestionnaireUpdate) => void | Promise<void>,
+  ) => void;
+  onSubmitted: () => void;
+}>;
+
 export type SupportedPluginComponents = {
   DoctorConnectButtons: DoctorConnectButtonComponentType;
   Scribe: ScribeComponentType;
@@ -190,6 +237,9 @@ export type SupportedPluginComponents = {
   DeliveryOrderActions: DeliveryOrderActionsComponentType;
   UserProfileSections: UserProfileSectionsComponentType;
   SupplyDeliveryFormActions: SupplyDeliveryFormActionsComponentType;
+  QuestionnaireResponseActions: QuestionnaireResponseActionsComponentType;
+  FileActions: FileActionsComponentType;
+  QuestionnaireStudioActions: QuestionnaireStudioActionsComponentType;
 };
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

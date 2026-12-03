@@ -485,8 +485,8 @@ export default defineConfig(async ({ mode }): Promise<UserConfig> => {
           globIgnores: ["**/node_modules/**/*", "runtime-env.js"],
         },
         manifest: {
-          name: "Care",
-          short_name: "Care",
+          name: env.REACT_APP_TITLE || "Care",
+          short_name: env.REACT_APP_TITLE || "Care",
           background_color: "#ffffff",
           theme_color: "#ffffff",
           display: "standalone",

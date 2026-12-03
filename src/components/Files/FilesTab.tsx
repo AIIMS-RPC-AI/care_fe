@@ -26,7 +26,14 @@ export interface FilesTabsProps {
   readOnly?: boolean;
 }
 
-const TAB_SCOPED_PARAMS = ["name", "is_archived", "page", "limit"];
+const TAB_SCOPED_PARAMS = [
+  "name",
+  "is_archived",
+  "file_category",
+  "view",
+  "page",
+  "limit",
+];
 
 export const FilesTab = ({
   patient,

@@ -18,6 +18,7 @@ import { useRouteParams } from "@/hooks/useRouteParams";
 import { CurrentUserRead } from "@/types/user/user";
 
 import { ShortcutBadge } from "@/Utils/keyboardShortcutComponents";
+import careConfig from "@careConfig";
 
 interface WorkspaceHeaderProps {
   user?: CurrentUserRead;
@@ -72,7 +73,9 @@ export function WorkspaceHeader({
             selectedFacility={facility}
           />
         ) : (
-          <span className="truncate text-sm font-medium">{t("care")}</span>
+          <span className="truncate text-sm font-medium">
+            {careConfig.appTitle}
+          </span>
         )}
       </div>
       {onSearch && (

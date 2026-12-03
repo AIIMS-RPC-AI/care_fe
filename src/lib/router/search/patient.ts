@@ -85,6 +85,10 @@ export const fileListSearch = z.object({
   is_archived: searchEnum(["true", "false"]),
   /** Set with `is_archived` by the filter of the reports sub tab. */
   include_archived: searchBoolean(),
+  /** Backend `file_category` filter of the files list. */
+  file_category: searchString(),
+  /** How the files sub tab shows its files; the table is the default. */
+  view: searchEnum(["list", "gallery"]),
 });
 
 /** The clinical history page of a patient. */
