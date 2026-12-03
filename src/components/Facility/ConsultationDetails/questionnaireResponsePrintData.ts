@@ -50,7 +50,7 @@ function answersOf(
     const precedentUnit = unit ?? question.unit;
     answers.push(
       [
-        formatValue(value, question.type),
+        formatValue(value, question.type, question.answer_option),
         precedentUnit?.code,
         coding?.display,
         index === values.length - 1 && response.note
