@@ -15,6 +15,10 @@ import type { RouteStaticData } from "@/lib/router/staticData";
 
 /** Parent for plugin routes: the signed-in layout (`src/routes/_app.tsx`). */
 const PLUGIN_PARENT_ROUTE_ID = "/_app";
+/** Parent for plugin `publicRoutes`: the signed-out layout (`src/routes/_public.tsx`). */
+const PLUGIN_PUBLIC_PARENT_ROUTE_ID = "/_public";
+/** Plugin public pages live under this prefix (see `src/routes/_public/public.$.tsx`). */
+export const PLUGIN_PUBLIC_PATH_PREFIX = "/public/";
 
 type PluginRouteRender = (params: Record<string, string>) => React.ReactNode;
 
@@ -105,7 +109,7 @@ function inheritedGuards(layout: AnyRoute | undefined, parent: AnyRoute) {
 /** Children the parent had before any plugin route was attached. */
 const baseChildren = new WeakMap<AnyRoute, AnyRoute[]>();
 const attachedPluginRoutes = new WeakMap<AnyRoute, Set<AnyRoute>>();
-let hasAttached = false;
+const attachedParents = new Set<string>();
 
 function PluginRouteComponent({
   plugin,
@@ -131,11 +135,13 @@ function PluginRouteComponent({
 export function attachPluginRoutes(
   router: ReturnType<typeof useRouter>,
   definitions: PluginRouteDefinition[],
+  parentId: string = PLUGIN_PARENT_ROUTE_ID,
 ) {
-  const parent = router.routesById[PLUGIN_PARENT_ROUTE_ID] as
-    AnyRoute | undefined;
+  const parent = router.routesById[
+    parentId as keyof typeof router.routesById
+  ] as AnyRoute | undefined;
   if (!parent) {
-    console.error(`Plugin route parent "${PLUGIN_PARENT_ROUTE_ID}" not found`);
+    console.error(`Plugin route parent "${parentId}" not found`);
     return;
   }
 
@@ -188,7 +194,7 @@ export function attachPluginRoutes(
 
   parent.addChildren([...(baseChildren.get(parent) ?? []), ...pluginRoutes]);
   attachedPluginRoutes.set(parent, new Set(pluginRoutes));
-  hasAttached = true;
+  attachedParents.add(parentId);
   router.setRoutes(router.buildRouteTree());
   void router.invalidate();
 }
@@ -220,10 +226,45 @@ export function PluginRouteAttacher() {
     [careApps],
   );
 
+  const publicDefinitions = useMemo(
+    () =>
+      careApps.flatMap((app) =>
+        app.isLoading
+          ? []
+          : Object.entries(app.publicRoutes ?? {})
+              .filter(([path]) => {
+                const ok = path.startsWith(PLUGIN_PUBLIC_PATH_PREFIX);
+                if (!ok) {
+                  console.warn(
+                    `Plugin "${app.slug}" public route "${path}" must start with ${PLUGIN_PUBLIC_PATH_PREFIX}`,
+                  );
+                }
+                return ok;
+              })
+              .map(([path, render]) => ({
+                plugin: app.slug,
+                path,
+                render: render as PluginRouteRender,
+              })),
+      ),
+    [careApps],
+  );
+
   useLayoutEffect(() => {
-    if (definitions.length === 0 && !hasAttached) return;
-    attachPluginRoutes(router, definitions);
-  }, [router, definitions]);
+    if (definitions.length > 0 || attachedParents.has(PLUGIN_PARENT_ROUTE_ID)) {
+      attachPluginRoutes(router, definitions);
+    }
+    if (
+      publicDefinitions.length > 0 ||
+      attachedParents.has(PLUGIN_PUBLIC_PARENT_ROUTE_ID)
+    ) {
+      attachPluginRoutes(
+        router,
+        publicDefinitions,
+        PLUGIN_PUBLIC_PARENT_ROUTE_ID,
+      );
+    }
+  }, [router, definitions, publicDefinitions]);
 
   return null;
 }
