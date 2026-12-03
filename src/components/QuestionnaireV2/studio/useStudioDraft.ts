@@ -26,6 +26,7 @@ import { normalizeQuestionnaireActions } from "@/types/questionnaire/actions";
 import {
   QuestionnaireRead,
   QuestionnaireScope,
+  QuestionnaireUpdate,
 } from "@/types/questionnaire/questionnaire";
 
 const INITIAL_STATE: BuilderState = {
@@ -158,8 +159,26 @@ export function useStudioDraft({
     if (!metaEditedDuringFlight) form.reset(metadataValues(updated));
   });
 
-  const saveDraft = (meta: DetailFormValues) => {
+  /** With `submit`, the validated PUT body goes to the caller (a plugin that
+   * routes the change elsewhere) and nothing is saved here. */
+  const saveDraft = (
+    meta: DetailFormValues,
+    submit?: (body: QuestionnaireUpdate) => void | Promise<void>,
+  ) => {
     if (!questionnaire) return;
+    if (submit) {
+      void submit(
+        buildUpdateBody(questionnaire, {
+          questions: state.questions,
+          actions: state.actions,
+          title: meta.title,
+          slug: meta.slug,
+          description: meta.description,
+          status: meta.status,
+        }),
+      );
+      return;
+    }
     // Capture exactly what this PUT includes; the response may arrive after
     // the author has continued editing any of these three draft parts.
     saveDispatchSeqRef.current = dispatchSeqRef.current;

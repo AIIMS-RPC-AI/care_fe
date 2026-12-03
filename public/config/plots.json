@@ -225,7 +225,7 @@
         "unit": {
           "system": "http://unitsofmeasure.org",
           "code": "Cel",
-          "display": "°C"
+          "display": "\u00b0C"
         },
         "precision": 1,
         "yAxis": {
@@ -506,6 +506,114 @@
                 ]
               }
             ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "eye",
+    "name": "Eye",
+    "groups": [
+      {
+        "title": "Intraocular pressure (OD / OS)",
+        "codes": [
+          {
+            "code": "79892-6",
+            "system": "http://loinc.org",
+            "display": "IOP right eye (OD)"
+          },
+          {
+            "code": "79893-4",
+            "system": "http://loinc.org",
+            "display": "IOP left eye (OS)"
+          }
+        ]
+      },
+      {
+        "title": "Best-corrected visual acuity, logMAR (OD / OS)",
+        "codes": [
+          {
+            "code": "6616-7",
+            "system": "http://loinc.org",
+            "display": "BCVA logMAR right eye (OD)"
+          },
+          {
+            "code": "6617-5",
+            "system": "http://loinc.org",
+            "display": "BCVA logMAR left eye (OS)"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "neuro",
+    "name": "Neuro",
+    "groups": [
+      {
+        "title": "Glasgow Coma Scale total",
+        "codes": [
+          {
+            "code": "9269-2",
+            "system": "http://loinc.org",
+            "display": "GCS total"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "proms",
+    "name": "PROMs",
+    "groups": [
+      {
+        "title": "Depression (PHQ-9)",
+        "codes": [
+          {
+            "code": "44261-6",
+            "system": "http://loinc.org",
+            "display": "PHQ-9 total score"
+          }
+        ]
+      },
+      {
+        "title": "Depression screen (PHQ-2)",
+        "codes": [
+          {
+            "code": "55758-7",
+            "system": "http://loinc.org",
+            "display": "PHQ-2 total score"
+          }
+        ]
+      },
+      {
+        "title": "Anxiety (GAD-7)",
+        "codes": [
+          {
+            "code": "70274-6",
+            "system": "http://loinc.org",
+            "display": "GAD-7 total score"
+          }
+        ]
+      },
+      {
+        "title": "Alcohol use (AUDIT)",
+        "codes": [
+          {
+            "code": "75624-7",
+            "system": "http://loinc.org",
+            "display": "AUDIT total score"
+          }
+        ]
+      },
+      {
+        "title": "Alcohol use (AUDIT-C)",
+        "codes": [
+          {
+            "code": "75626-2",
+            "system": "http://loinc.org",
+            "display": "AUDIT-C total score"
           }
         ]
       }

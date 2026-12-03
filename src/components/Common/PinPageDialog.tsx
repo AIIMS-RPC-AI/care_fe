@@ -19,6 +19,7 @@ import { useShortcutSubContext } from "@/context/ShortcutContext";
 import useUserPreferences from "@/hooks/useUserPreferences";
 import { useCurrentFacilitySilently } from "@/pages/Facility/utils/useCurrentFacility";
 import { ShortcutBadge } from "@/Utils/keyboardShortcutComponents";
+import careConfig from "@careConfig";
 
 interface PinPageDialogProps {
   url?: string;
@@ -75,7 +76,7 @@ function PinPageDialog({ url }: PinPageDialogProps) {
     if (!next) return;
     setIncludeQueryParams(false);
     // Try to get a sensible default title from the page
-    setTitle(document.title?.replace(" | CARE", "") || "");
+    setTitle(document.title?.replace(` | ${careConfig.appTitle}`, "") || "");
     setLinkInput(url ?? window.location.pathname);
   };
 

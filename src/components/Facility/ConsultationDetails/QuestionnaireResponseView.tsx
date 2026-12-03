@@ -7,6 +7,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 import Page from "@/components/Common/Page";
 
+import { PLUGIN_Component } from "@/PluginEngine";
+
 import query from "@/Utils/request/query";
 import questionnaireResponseApi from "@/types/questionnaire/questionnaireResponseApi";
 
@@ -45,6 +47,13 @@ export default function QuestionnaireResponseView({
 
   return (
     <Page title={formResponse.questionnaire?.title || ""}>
+      <PLUGIN_Component
+        __name="QuestionnaireResponseActions"
+        responseId={formResponse.id}
+        patientId={patientId}
+        encounterId={formResponse.encounter}
+        questionnaireSlug={formResponse.questionnaire?.slug ?? ""}
+      />
       <QuestionnaireResponseContent formResponse={formResponse} />
     </Page>
   );

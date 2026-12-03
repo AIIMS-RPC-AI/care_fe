@@ -11,6 +11,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 
 import { formatDateTime } from "@/Utils/utils";
 import type { ResponseValue } from "@/types/questionnaire/form";
@@ -40,12 +41,16 @@ export function CopyLastReviewDialog({
   onCancel,
   title,
   description,
+  appendableIds,
 }: {
+  /** Ticked repeating groups here already hold rows in the live form; the
+   *  clinician chooses to replace those rows or append after them. */
+  appendableIds?: ReadonlySet<string>;
   /** Replace the Copy Last wording, e.g. when applying a template. */
   title?: string;
   description?: string;
   rows: CopyReviewRow[];
-  onApply: (selectedIds: ReadonlySet<string>) => void;
+  onApply: (selectedIds: ReadonlySet<string>, append: boolean) => void;
   onCancel: () => void;
 }) {
   const { t } = useTranslation();
@@ -55,6 +60,9 @@ export function CopyLastReviewDialog({
         rows.filter((row) => row.defaultSelected).map((row) => row.questionId),
       ),
   );
+
+  const [append, setAppend] = useState(false);
+  const askAppend = [...selected].some((id) => appendableIds?.has(id));
 
   const toggle = (id: string, on: boolean) =>
     setSelected((current) => {
@@ -107,6 +115,22 @@ export function CopyLastReviewDialog({
             );
           })}
         </ul>
+        {askAppend && (
+          <RadioGroup
+            value={append ? "append" : "replace"}
+            onValueChange={(value) => setAppend(value === "append")}
+            className="gap-2 text-sm"
+          >
+            <label className="flex items-center gap-2">
+              <RadioGroupItem value="replace" />
+              {t("template_rows_replace")}
+            </label>
+            <label className="flex items-center gap-2">
+              <RadioGroupItem value="append" />
+              {t("template_rows_append")}
+            </label>
+          </RadioGroup>
+        )}
         <DialogFooter>
           <Button type="button" variant="outline" onClick={onCancel}>
             {t("cancel")}
@@ -114,7 +138,7 @@ export function CopyLastReviewDialog({
           <Button
             type="button"
             disabled={selected.size === 0}
-            onClick={() => onApply(selected)}
+            onClick={() => onApply(selected, askAppend && append)}
           >
             {t("copy_last_review_apply")}
           </Button>

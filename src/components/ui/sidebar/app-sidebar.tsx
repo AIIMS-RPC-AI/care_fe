@@ -1,3 +1,4 @@
+import careConfig from "@careConfig";
 import { Link } from "@tanstack/react-router";
 import { X } from "lucide-react";
 import * as React from "react";
@@ -40,9 +41,18 @@ import PinPageDialog from "@/components/Common/PinPageDialog";
 import { FacilityBareMinimum } from "@/types/facility/facility";
 import { CurrentUserRead } from "@/types/user/user";
 
-// The sidebar always carries the Care wordmark, whatever REACT_MAIN_LOGO is.
-const logoOnLight = "/images/care_logo_on_light.svg";
-const logoOnDark = "/images/care_logo_on_dark.svg";
+// The sidebar shows the instance's own logo (REACT_MAIN_LOGO) when one is set,
+// otherwise the Care wordmark.
+const { mainLogo } = careConfig;
+const hasInstanceLogo = [mainLogo?.dark, mainLogo?.light].some(
+  (source) => source && source !== "/images/care_logo.svg",
+);
+const logoOnLight = hasInstanceLogo
+  ? (mainLogo?.dark ?? mainLogo?.light)
+  : "/images/care_logo_on_light.svg";
+const logoOnDark = hasInstanceLogo
+  ? (mainLogo?.light ?? mainLogo?.dark)
+  : "/images/care_logo_on_dark.svg";
 
 interface AppSidebarProps extends React.ComponentProps<typeof Sidebar> {
   user?: CurrentUserRead;
@@ -202,12 +212,12 @@ export function AppSidebar({
             >
               <img
                 src={logoOnLight}
-                alt={t("care")}
+                alt={careConfig.appTitle}
                 className="h-9 w-auto max-w-full object-contain dark:hidden"
               />
               <img
                 src={logoOnDark}
-                alt={t("care")}
+                alt={careConfig.appTitle}
                 className="hidden h-9 w-auto max-w-full object-contain dark:block"
               />
             </Link>

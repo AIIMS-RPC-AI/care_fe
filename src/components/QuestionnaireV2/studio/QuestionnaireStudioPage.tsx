@@ -26,7 +26,10 @@ import { useDisableSmoothScroll } from "@/components/QuestionnaireV2/shared/useD
 import { useCanWriteQuestionnaire } from "@/components/QuestionnaireV2/useCanWriteQuestionnaire";
 
 import { actionContextTypeFor } from "@/types/questionnaire/actions";
-import { QuestionnaireScope } from "@/types/questionnaire/questionnaire";
+import {
+  QuestionnaireScope,
+  QuestionnaireUpdate,
+} from "@/types/questionnaire/questionnaire";
 import questionnaireApi from "@/types/questionnaire/questionnaireApi";
 import { valueSetScopeForFacility } from "@/types/valueSet/valueSet";
 import query from "@/Utils/request/query";
@@ -169,7 +172,9 @@ export function QuestionnaireStudioPage({
     [scope.facilityId],
   );
 
-  const handleSave = () => {
+  const handleSave = (
+    submit?: (body: QuestionnaireUpdate) => void | Promise<void>,
+  ) => {
     if (!questionnaire) return;
 
     // Question-tree rules first (saveValidation.ts) — the first failing
@@ -195,12 +200,15 @@ export function QuestionnaireStudioPage({
       return;
     }
 
-    form.handleSubmit(saveDraft, () => {
-      // Metadata invalid (e.g. slug out of bounds) — surface the fields.
-      setView("edit");
-      setInspectorTarget("form");
-      toast.error(t("form_settings_invalid"));
-    })();
+    form.handleSubmit(
+      (meta) => saveDraft(meta, submit),
+      () => {
+        // Metadata invalid (e.g. slug out of bounds) — surface the fields.
+        setView("edit");
+        setInspectorTarget("form");
+        toast.error(t("form_settings_invalid"));
+      },
+    )();
   };
 
   // isPermissionLoading folds in so write affordances (Save Changes, Import)
@@ -261,7 +269,8 @@ export function QuestionnaireStudioPage({
             dirty={dirty}
             isSaving={isPending}
             canWrite={canWrite}
-            onSave={handleSave}
+            onSave={() => handleSave()}
+            onSubmitBody={handleSave}
             onDiscard={discardDraft}
             backPath={backPath}
           />

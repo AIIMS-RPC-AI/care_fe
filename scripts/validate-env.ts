@@ -119,6 +119,7 @@ export const envSchema = z
     REACT_CARE_API_URL: z.url().or(z.literal("")).optional(),
     REACT_CARE_URL_MAP: apiUrlMapSchema.optional(),
     REACT_APP_TITLE: z.string(),
+    REACT_VG_AI_DRAFT: z.enum(["true", "false"]).optional(),
     REACT_APP_META_DESCRIPTION: z.string(),
     REACT_PUBLIC_URL: z.url(),
     REACT_APP_COVER_IMAGE: z.url(),

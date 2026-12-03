@@ -10,18 +10,22 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 
-import { EditPreviewToggle } from "@/components/QuestionnaireV2/builder/EditPreviewToggle";
 import { ActionIssue } from "@/components/QuestionnaireV2/builder/actionValidation";
+import { EditPreviewToggle } from "@/components/QuestionnaireV2/builder/EditPreviewToggle";
 import { SaveIssue } from "@/components/QuestionnaireV2/builder/saveValidation";
 
 import {
   QUESTIONNAIRE_STATUS_COLORS,
   QuestionnaireRead,
+  QuestionnaireUpdate,
   formatRevision,
   revisionOf,
 } from "@/types/questionnaire/questionnaire";
 
 import { ButtonHrefLink } from "@/components/Common/ButtonHrefLink";
+
+import { useCareApps } from "@/hooks/useCareApps";
+import { PLUGIN_Component } from "@/PluginEngine";
 
 export interface StudioTopBarProps {
   questionnaire: QuestionnaireRead;
@@ -37,6 +41,11 @@ export interface StudioTopBarProps {
   isSaving: boolean;
   canWrite: boolean;
   onSave: () => void;
+  /** Runs Save's validation, then hands the PUT body to `submit` instead of
+   *  saving. Used by plugins that route the change elsewhere. */
+  onSubmitBody: (
+    submit: (body: QuestionnaireUpdate) => void | Promise<void>,
+  ) => void;
   onDiscard: () => void;
   backPath: string;
 }
@@ -123,12 +132,30 @@ export function StudioTopBar({
   isSaving,
   canWrite,
   onSave,
+  onSubmitBody,
   onDiscard,
   backPath,
 }: StudioTopBarProps) {
   const { t } = useTranslation();
+  const hasStudioActionsPlugin = useCareApps().some(
+    (app) => !app.isLoading && app.components?.QuestionnaireStudioActions,
+  );
   const [issuesOpen, setIssuesOpen] = useState(false);
   const issueCount = issues.length + actionIssues.length;
+
+  const saveButton = (
+    <Button type="button" onClick={onSave} disabled={!dirty || isSaving}>
+      <Check className="size-4" />
+      {t("save_changes")}
+      {/* The backend snapshots a new revision on every save — show
+          the version this save will create (reference: "Publish
+          v9"). Appended, so the accessible name still starts with
+          "Save Changes". */}
+      <span className="rounded bg-white/25 px-1.5 py-0.5 font-mono text-[10px] font-bold">
+        {`v${revisionOf(questionnaire) + 1}`}
+      </span>
+    </Button>
+  );
 
   return (
     <div className="flex flex-wrap items-center gap-3 border-b border-gray-200 bg-white px-4 py-2.5">
@@ -203,21 +230,21 @@ export function StudioTopBar({
             >
               {t("discard")}
             </Button>
-            <Button
-              type="button"
-              onClick={onSave}
-              disabled={!dirty || isSaving}
-            >
-              <Check className="size-4" />
-              {t("save_changes")}
-              {/* The backend snapshots a new revision on every save — show
-                  the version this save will create (reference: "Publish
-                  v9"). Appended, so the accessible name still starts with
-                  "Save Changes". */}
-              <span className="rounded bg-white/25 px-1.5 py-0.5 font-mono text-[10px] font-bold">
-                {`v${revisionOf(questionnaire) + 1}`}
-              </span>
-            </Button>
+            {hasStudioActionsPlugin ? (
+              <PLUGIN_Component
+                __name="QuestionnaireStudioActions"
+                questionnaireId={questionnaire.id}
+                status={questionnaire.status}
+                internalRevision={revisionOf(questionnaire)}
+                dirty={dirty}
+                isSaving={isSaving}
+                saveButton={saveButton}
+                submitBody={onSubmitBody}
+                onSubmitted={onDiscard}
+              />
+            ) : (
+              saveButton
+            )}
           </>
         )}
       </div>

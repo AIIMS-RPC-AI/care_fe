@@ -7,7 +7,36 @@ export enum FileCategory {
   IDENTITY_PROOF = "identity_proof",
   CONSENT_ATTACHMENT = "consent_attachment",
   DISCHARGE_SUMMARY = "discharge_summary",
+  PERIMETRY = "perimetry",
+  OCT = "oct",
+  BIOMETRY = "biometry",
+  FUNDUS_PHOTO = "fundus_photo",
+  TOPOGRAPHY = "topography",
+  OPHTHALMIC_REPORT_OTHER = "ophthalmic_report_other",
+  NEURO_IMAGING = "neuro_imaging",
+  INTRAOPERATIVE_PHOTO = "intraoperative_photo",
+  CLINICAL_PHOTO = "clinical_photo",
+  IMPLANT_STICKER = "implant_sticker",
 }
+
+/** Categories a clinician can pick when uploading; the rest are set by the system. */
+export const UPLOADABLE_FILE_CATEGORIES: FileCategory[] = [
+  FileCategory.UNSPECIFIED,
+  FileCategory.XRAY,
+  FileCategory.PERIMETRY,
+  FileCategory.OCT,
+  FileCategory.BIOMETRY,
+  FileCategory.FUNDUS_PHOTO,
+  FileCategory.TOPOGRAPHY,
+  FileCategory.OPHTHALMIC_REPORT_OTHER,
+  FileCategory.NEURO_IMAGING,
+  FileCategory.INTRAOPERATIVE_PHOTO,
+  FileCategory.CLINICAL_PHOTO,
+  FileCategory.IMPLANT_STICKER,
+];
+
+/** Categories shown as gallery groups and filter options. */
+export const GALLERY_FILE_CATEGORIES = UPLOADABLE_FILE_CATEGORIES;
 
 export enum FileType {
   PATIENT = "patient",

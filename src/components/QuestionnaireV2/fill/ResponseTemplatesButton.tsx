@@ -105,14 +105,24 @@ export function ResponseTemplatesButton({
     });
   };
 
-  const applySelected = (selectedIds: ReadonlySet<string>) => {
+  const applySelected = (selectedIds: ReadonlySet<string>, append: boolean) => {
     if (!review) return;
     setReview(null);
     if (frozen) return;
-    const undo = applyCopiedResponses(
-      store,
-      selectCopiedResponses(review.copy.responses, selectedIds),
-    );
+    const picked = selectCopiedResponses(review.copy.responses, selectedIds);
+    if (append) {
+      const live = store.get(responsesAtom);
+      for (const [id, response] of Object.entries(picked)) {
+        const existing = live[id]?.sub_results;
+        if (existing?.length && response.sub_results) {
+          picked[id] = {
+            ...response,
+            sub_results: [...existing, ...response.sub_results],
+          };
+        }
+      }
+    }
+    const undo = applyCopiedResponses(store, picked);
     toast.success(t("response_template_applied", { name: review.name }), {
       action: { label: t("undo"), onClick: undo },
       duration: 10_000,
@@ -171,6 +181,18 @@ export function ResponseTemplatesButton({
           rows={review.rows}
           title={t("apply_template_review_title")}
           description={t("apply_template_review_help", { name: review.name })}
+          appendableIds={
+            new Set(
+              review.rows
+                .filter(
+                  (row) =>
+                    row.groupRows &&
+                    store.get(responsesAtom)[row.questionId]?.sub_results
+                      ?.length,
+                )
+                .map((row) => row.questionId),
+            )
+          }
           onApply={applySelected}
           onCancel={() => setReview(null)}
         />
