@@ -8,6 +8,7 @@ import {
   useState,
 } from "react";
 
+import { applyFormulas } from "@/components/QuestionnaireV2/form/engine/formulaSync";
 import { responseMap } from "@/components/QuestionnaireV2/form/engine/responseScope";
 import {
   initializeResponses,
@@ -186,6 +187,20 @@ export function QuestionnaireFormProvider({
       ),
     );
   }, [questionnaire, store]);
+
+  // Keep calculated (`formula`) answers in step with their inputs; the
+  // writes are no-ops once stable, so the subscription cannot loop.
+  useEffect(() => {
+    if (mode === "readonly") return;
+    const sync = () => {
+      const current = store.get(responsesAtom);
+      const questions = store.get(questionnaireAtom)?.questions ?? [];
+      const next = applyFormulas(questions, current);
+      if (next !== current) store.set(responsesAtom, next);
+    };
+    sync();
+    return store.sub(responsesAtom, sync);
+  }, [store, questionnaire, mode]);
 
   const value = useMemo(
     () => ({ mode, subject, questionnaire, revealHidden, inert, frozen }),

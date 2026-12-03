@@ -40,7 +40,11 @@ export const QuestionBlock = memo(function QuestionBlock(
 
   // `locked` is persistent; `frozen` lasts one submit and must never decide
   // whether a control renders.
-  const locked = mode === "readonly" || question.read_only === true || !enabled;
+  const locked =
+    mode === "readonly" ||
+    question.read_only === true ||
+    !!question.formula ||
+    !enabled;
   const effectiveDisabled = locked || frozen;
 
   const wrap = (children: React.ReactNode) =>

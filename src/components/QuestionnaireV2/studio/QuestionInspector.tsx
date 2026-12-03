@@ -41,6 +41,7 @@ import { findFirstQuestion } from "@/components/QuestionnaireV2/shared/questionT
 import { QuestionTypeBadge } from "@/components/QuestionnaireV2/shared/QuestionTypeBadge";
 import { ValueSetScope } from "@/types/valueSet/valueSet";
 import { BehaviourToggles } from "./BehaviourToggles";
+import { FormulaField } from "./FormulaField";
 
 import { Question } from "@/types/questionnaire/question";
 import { SubjectType } from "@/types/questionnaire/questionnaire";
@@ -160,6 +161,9 @@ export function QuestionInspector({
     }
     if (nextType !== "string" && nextType !== "text") {
       patch = { ...patch, templates: undefined };
+    }
+    if (nextType !== "integer" && nextType !== "decimal") {
+      patch = { ...patch, formula: undefined };
     }
     if (!UNIT_BEARING_TYPES.includes(nextType)) {
       patch = { ...patch, unit: undefined };
@@ -307,6 +311,14 @@ export function QuestionInspector({
                   placeholder={t("add_unit")}
                 />
               </div>
+            )}
+
+            {(question.type === "integer" || question.type === "decimal") && (
+              <FormulaField
+                question={question}
+                allQuestions={allQuestions}
+                onChange={onChange}
+              />
             )}
 
             <div className="border-t border-gray-100 pt-1">
