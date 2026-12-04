@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import {
   Dialog,
   DialogContent,
@@ -46,6 +47,7 @@ export function GenerateFromPdfDialog({
   const { t } = useTranslation();
   const [file, setFile] = useState<File>();
   const [title, setTitle] = useState("");
+  const [blankConfirmed, setBlankConfirmed] = useState(false);
   const [error, setError] = useState<string>();
   const [result, setResult] = useState<{
     draft: ImportedQuestionnaire;
@@ -90,6 +92,7 @@ export function GenerateFromPdfDialog({
     setError(undefined);
     const body = new FormData();
     body.append("file", file);
+    body.append("blank_confirmed", "true");
     if (scope.facilityId) body.append("facility", scope.facilityId);
     if (title.trim()) body.append("title", title.trim());
     generate(body);
@@ -164,6 +167,14 @@ export function GenerateFromPdfDialog({
                 onChange={(event) => setTitle(event.target.value)}
               />
             </div>
+            <label className="flex items-start gap-2 text-sm">
+              <Checkbox
+                checked={blankConfirmed}
+                disabled={isPending}
+                onCheckedChange={(value) => setBlankConfirmed(value === true)}
+              />
+              {t("vg_generate_from_pdf_blank_confirm")}
+            </label>
             {isPending && (
               <p role="status" className="text-sm text-gray-500">
                 {t("generate_from_pdf_wait")}
@@ -183,7 +194,10 @@ export function GenerateFromPdfDialog({
               >
                 {t("cancel")}
               </Button>
-              <Button onClick={onGenerate} disabled={!file || isPending}>
+              <Button
+                onClick={onGenerate}
+                disabled={!file || !blankConfirmed || isPending}
+              >
                 {isPending ? t("generating") : t("generate")}
               </Button>
             </DialogFooter>
