@@ -30,6 +30,9 @@ export interface QuestionnaireResponse {
     StructuredQuestionType,
     StructuredResponseValue
   >;
+  /** The submission this response was saved in: a note and the records its
+   *  structured sections created share one. Null for older responses. */
+  form_submission?: string | null;
   created_by: UserReadMinimal;
   updated_by: UserReadMinimal;
 }
