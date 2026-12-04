@@ -227,7 +227,7 @@ export function QuestionTypePicker({
         align="start"
       >
         {step === "list" ? (
-          <Command className="max-h-(--available-height)">
+          <Command key="list" className="max-h-(--available-height)">
             <CommandInput
               placeholder={t("search")}
               className="border-0 ring-0 focus:ring-0"
@@ -243,7 +243,9 @@ export function QuestionTypePicker({
             </CommandList>
           </Command>
         ) : (
-          <Command className="max-h-(--available-height)">
+          // A distinct key so the sub-list doesn't inherit the type search text
+          // (same element position would keep cmdk's filter and hide groups).
+          <Command key={step} className="max-h-(--available-height)">
             <div className="flex items-center gap-2 border-b border-gray-100 p-2">
               <Button
                 type="button"

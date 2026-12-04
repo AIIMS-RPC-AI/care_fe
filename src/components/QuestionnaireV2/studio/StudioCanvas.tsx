@@ -60,8 +60,20 @@ function useStudioCanvas(): StudioCanvasContextValue {
  * component identity would remount the whole canvas subtree on every
  * selection change.
  */
+/** Plain groups and the top level take new questions; structured types and
+ *  registered groups (fixed child schema) don't. */
+function canAddUnder(questions: Question[], parentId: string | null) {
+  return !(
+    parentId &&
+    (findFirstQuestion(questions, (question) => question.id === parentId)
+      ?.structured_type ||
+      findRegisteredGroupParent(questions, parentId))
+  );
+}
+
 function StudioQuestionShell({
   question,
+  parentId,
   index,
   siblingCount,
   hiddenByLogic,
@@ -200,6 +212,26 @@ function StudioQuestionShell({
       )}
       {hiddenByLogic && !selected && hiddenBadge}
       {children}
+      {index < siblingCount - 1 && canAddUnder(studio.questions, parentId) && (
+        // Sits in the gap below the card: inserts between this and the next.
+        <Button
+          variant="outline"
+          type="button"
+          aria-label={t("add_new_question")}
+          title={t("add_new_question")}
+          onClick={(event) => {
+            event.stopPropagation();
+            studio.dispatch({
+              type: "addQuestion",
+              parentId,
+              index: index + 1,
+            });
+          }}
+          className="absolute left-1/2 top-full z-10 mt-2 flex size-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-gray-200 bg-white p-0 text-gray-400 shadow-sm hover:border-primary hover:text-primary"
+        >
+          <Plus className="size-3.5" />
+        </Button>
+      )}
     </div>
   );
 }
@@ -207,14 +239,7 @@ function StudioQuestionShell({
 function StudioAppendZone({ parentId }: { parentId: string | null }) {
   const { t } = useTranslation();
   const studio = useStudioCanvas();
-  if (!studio.editing) return null;
-  if (
-    parentId &&
-    (findFirstQuestion(studio.questions, (question) => question.id === parentId)
-      ?.structured_type ||
-      findRegisteredGroupParent(studio.questions, parentId))
-  )
-    return null;
+  if (!studio.editing || !canAddUnder(studio.questions, parentId)) return null;
 
   return (
     <Button
