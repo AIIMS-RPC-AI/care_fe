@@ -118,6 +118,7 @@ import { Route as AppFacilityFacilityIdSettingsGeneralRouteImport } from "./rout
 import { Route as AppFacilityFacilityIdSettingsHealthcare_servicesRouteImport } from "./routes/_app/facility.$facilityId.settings/healthcare_services";
 import { Route as AppFacilityFacilityIdSettingsImmunizationPoliciesRouteImport } from "./routes/_app/facility.$facilityId.settings/immunization-policies";
 import { Route as AppFacilityFacilityIdSettingsLocationsRouteImport } from "./routes/_app/facility.$facilityId.settings/locations";
+import { Route as AppFacilityFacilityIdSettingsMy_questionnairesRouteImport } from "./routes/_app/facility.$facilityId.settings/my_questionnaires";
 import { Route as AppFacilityFacilityIdSettingsObservation_definitionsRouteImport } from "./routes/_app/facility.$facilityId.settings/observation_definitions";
 import { Route as AppFacilityFacilityIdSettingsPatient_identifier_configRouteImport } from "./routes/_app/facility.$facilityId.settings/patient_identifier_config";
 import { Route as AppFacilityFacilityIdSettingsPrintTemplatesRouteImport } from "./routes/_app/facility.$facilityId.settings/print-templates";
@@ -189,6 +190,8 @@ import { Route as AppFacilityFacilityIdSettingsImmunizationPoliciesIdRouteImport
 import { Route as AppFacilityFacilityIdSettingsImmunizationPoliciesNewRouteImport } from "./routes/_app/facility.$facilityId.settings/immunization-policies.new";
 import { Route as AppFacilityFacilityIdSettingsLocationsIndexRouteImport } from "./routes/_app/facility.$facilityId.settings/locations.index";
 import { Route as AppFacilityFacilityIdSettingsLocationsIdRouteImport } from "./routes/_app/facility.$facilityId.settings/locations.$id";
+import { Route as AppFacilityFacilityIdSettingsMy_questionnairesIndexRouteImport } from "./routes/_app/facility.$facilityId.settings/my_questionnaires.index";
+import { Route as AppFacilityFacilityIdSettingsMy_questionnairesNewRouteImport } from "./routes/_app/facility.$facilityId.settings/my_questionnaires.new";
 import { Route as AppFacilityFacilityIdSettingsObservation_definitionsIndexRouteImport } from "./routes/_app/facility.$facilityId.settings/observation_definitions.index";
 import { Route as AppFacilityFacilityIdSettingsObservation_definitionsNewRouteImport } from "./routes/_app/facility.$facilityId.settings/observation_definitions.new";
 import { Route as AppFacilityFacilityIdSettingsPatient_identifier_configIndexRouteImport } from "./routes/_app/facility.$facilityId.settings/patient_identifier_config.index";
@@ -261,6 +264,8 @@ import { Route as AppFacilityFacilityIdSettingsDevicesIdEditRouteImport } from "
 import { Route as AppFacilityFacilityIdSettingsDevicesIdResponsesRouteImport } from "./routes/_app/facility.$facilityId.settings/devices.$id.responses";
 import { Route as AppFacilityFacilityIdSettingsHealthcare_servicesIdIndexRouteImport } from "./routes/_app/facility.$facilityId.settings/healthcare_services.$id.index";
 import { Route as AppFacilityFacilityIdSettingsHealthcare_servicesIdEditRouteImport } from "./routes/_app/facility.$facilityId.settings/healthcare_services.$id.edit";
+import { Route as AppFacilityFacilityIdSettingsMy_questionnairesIdIndexRouteImport } from "./routes/_app/facility.$facilityId.settings/my_questionnaires.$id.index";
+import { Route as AppFacilityFacilityIdSettingsMy_questionnairesIdEditRouteImport } from "./routes/_app/facility.$facilityId.settings/my_questionnaires.$id.edit";
 import { Route as AppFacilityFacilityIdSettingsObservation_definitionsObservationSlugIndexRouteImport } from "./routes/_app/facility.$facilityId.settings/observation_definitions.$observationSlug.index";
 import { Route as AppFacilityFacilityIdSettingsObservation_definitionsObservationSlugEditRouteImport } from "./routes/_app/facility.$facilityId.settings/observation_definitions.$observationSlug.edit";
 import { Route as AppFacilityFacilityIdSettingsPatient_identifier_configIdIndexRouteImport } from "./routes/_app/facility.$facilityId.settings/patient_identifier_config.$id.index";
@@ -308,6 +313,7 @@ import { Route as AppFacilityFacilityIdSettingsCharge_item_definitionsCategories
 import { Route as AppFacilityFacilityIdSettingsCharge_item_definitionsCategoriesSlugNewRouteImport } from "./routes/_app/facility.$facilityId.settings/charge_item_definitions.categories.$slug.new";
 import { Route as AppFacilityFacilityIdSettingsDevicesIdQuestionnaireIndexRouteImport } from "./routes/_app/facility.$facilityId.settings/devices.$id.questionnaire.index";
 import { Route as AppFacilityFacilityIdSettingsDevicesIdQuestionnaireQuestionnaireIdRouteImport } from "./routes/_app/facility.$facilityId.settings/devices.$id.questionnaire.$questionnaireId";
+import { Route as AppFacilityFacilityIdSettingsMy_questionnairesIdVersionsRevisionIdRouteImport } from "./routes/_app/facility.$facilityId.settings/my_questionnaires.$id.versions.$revisionId";
 import { Route as AppFacilityFacilityIdSettingsProduct_knowledgeCategoriesCategorySlugIndexRouteImport } from "./routes/_app/facility.$facilityId.settings/product_knowledge.categories.$categorySlug.index";
 import { Route as AppFacilityFacilityIdSettingsProduct_knowledgeCategoriesCategorySlugNewRouteImport } from "./routes/_app/facility.$facilityId.settings/product_knowledge.categories.$categorySlug.new";
 import { Route as AppFacilityFacilityIdSettingsQuestionnairesIdVersionsRevisionIdRouteImport } from "./routes/_app/facility.$facilityId.settings/questionnaires.$id.versions.$revisionId";
@@ -980,6 +986,12 @@ const AppFacilityFacilityIdSettingsLocationsRoute =
     path: "/locations",
     getParentRoute: () => AppFacilityFacilityIdSettingsRouteRoute,
   } as any);
+const AppFacilityFacilityIdSettingsMy_questionnairesRoute =
+  AppFacilityFacilityIdSettingsMy_questionnairesRouteImport.update({
+    id: "/my_questionnaires",
+    path: "/my_questionnaires",
+    getParentRoute: () => AppFacilityFacilityIdSettingsRouteRoute,
+  } as any);
 const AppFacilityFacilityIdSettingsObservation_definitionsRoute =
   AppFacilityFacilityIdSettingsObservation_definitionsRouteImport.update({
     id: "/observation_definitions",
@@ -1413,6 +1425,18 @@ const AppFacilityFacilityIdSettingsLocationsIdRoute =
     id: "/$id",
     path: "/$id",
     getParentRoute: () => AppFacilityFacilityIdSettingsLocationsRoute,
+  } as any);
+const AppFacilityFacilityIdSettingsMy_questionnairesIndexRoute =
+  AppFacilityFacilityIdSettingsMy_questionnairesIndexRouteImport.update({
+    id: "/",
+    path: "/",
+    getParentRoute: () => AppFacilityFacilityIdSettingsMy_questionnairesRoute,
+  } as any);
+const AppFacilityFacilityIdSettingsMy_questionnairesNewRoute =
+  AppFacilityFacilityIdSettingsMy_questionnairesNewRouteImport.update({
+    id: "/new",
+    path: "/new",
+    getParentRoute: () => AppFacilityFacilityIdSettingsMy_questionnairesRoute,
   } as any);
 const AppFacilityFacilityIdSettingsObservation_definitionsIndexRoute =
   AppFacilityFacilityIdSettingsObservation_definitionsIndexRouteImport.update({
@@ -1893,6 +1917,18 @@ const AppFacilityFacilityIdSettingsHealthcare_servicesIdEditRoute =
     path: "/$id/edit",
     getParentRoute: () => AppFacilityFacilityIdSettingsHealthcare_servicesRoute,
   } as any);
+const AppFacilityFacilityIdSettingsMy_questionnairesIdIndexRoute =
+  AppFacilityFacilityIdSettingsMy_questionnairesIdIndexRouteImport.update({
+    id: "/$id/",
+    path: "/$id/",
+    getParentRoute: () => AppFacilityFacilityIdSettingsMy_questionnairesRoute,
+  } as any);
+const AppFacilityFacilityIdSettingsMy_questionnairesIdEditRoute =
+  AppFacilityFacilityIdSettingsMy_questionnairesIdEditRouteImport.update({
+    id: "/$id/edit",
+    path: "/$id/edit",
+    getParentRoute: () => AppFacilityFacilityIdSettingsMy_questionnairesRoute,
+  } as any);
 const AppFacilityFacilityIdSettingsObservation_definitionsObservationSlugIndexRoute =
   AppFacilityFacilityIdSettingsObservation_definitionsObservationSlugIndexRouteImport.update(
     {
@@ -2245,6 +2281,14 @@ const AppFacilityFacilityIdSettingsDevicesIdQuestionnaireQuestionnaireIdRoute =
       id: "/questionnaire/$questionnaireId",
       path: "/questionnaire/$questionnaireId",
       getParentRoute: () => AppFacilityFacilityIdSettingsDevicesIdRoute,
+    } as any,
+  );
+const AppFacilityFacilityIdSettingsMy_questionnairesIdVersionsRevisionIdRoute =
+  AppFacilityFacilityIdSettingsMy_questionnairesIdVersionsRevisionIdRouteImport.update(
+    {
+      id: "/$id/versions/$revisionId",
+      path: "/$id/versions/$revisionId",
+      getParentRoute: () => AppFacilityFacilityIdSettingsMy_questionnairesRoute,
     } as any,
   );
 const AppFacilityFacilityIdSettingsProduct_knowledgeCategoriesCategorySlugIndexRoute =
@@ -2824,6 +2868,7 @@ export interface FileRoutesByFullPath {
   "/facility/$facilityId/settings/healthcare_services": typeof AppFacilityFacilityIdSettingsHealthcare_servicesRouteWithChildren;
   "/facility/$facilityId/settings/immunization-policies": typeof AppFacilityFacilityIdSettingsImmunizationPoliciesRouteWithChildren;
   "/facility/$facilityId/settings/locations": typeof AppFacilityFacilityIdSettingsLocationsRouteWithChildren;
+  "/facility/$facilityId/settings/my_questionnaires": typeof AppFacilityFacilityIdSettingsMy_questionnairesRouteWithChildren;
   "/facility/$facilityId/settings/observation_definitions": typeof AppFacilityFacilityIdSettingsObservation_definitionsRouteWithChildren;
   "/facility/$facilityId/settings/patient_identifier_config": typeof AppFacilityFacilityIdSettingsPatient_identifier_configRouteWithChildren;
   "/facility/$facilityId/settings/print-templates": typeof AppFacilityFacilityIdSettingsPrintTemplatesRoute;
@@ -2891,6 +2936,7 @@ export interface FileRoutesByFullPath {
   "/facility/$facilityId/settings/immunization-policies/$id": typeof AppFacilityFacilityIdSettingsImmunizationPoliciesIdRoute;
   "/facility/$facilityId/settings/immunization-policies/new": typeof AppFacilityFacilityIdSettingsImmunizationPoliciesNewRoute;
   "/facility/$facilityId/settings/locations/$id": typeof AppFacilityFacilityIdSettingsLocationsIdRoute;
+  "/facility/$facilityId/settings/my_questionnaires/new": typeof AppFacilityFacilityIdSettingsMy_questionnairesNewRoute;
   "/facility/$facilityId/settings/observation_definitions/new": typeof AppFacilityFacilityIdSettingsObservation_definitionsNewRoute;
   "/facility/$facilityId/settings/patient_identifier_config/new": typeof AppFacilityFacilityIdSettingsPatient_identifier_configNewRoute;
   "/facility/$facilityId/settings/questionnaire/$questionnaireId": typeof AppFacilityFacilityIdSettingsQuestionnaireQuestionnaireIdRoute;
@@ -2927,6 +2973,7 @@ export interface FileRoutesByFullPath {
   "/facility/$facilityId/settings/healthcare_services/": typeof AppFacilityFacilityIdSettingsHealthcare_servicesIndexRoute;
   "/facility/$facilityId/settings/immunization-policies/": typeof AppFacilityFacilityIdSettingsImmunizationPoliciesIndexRoute;
   "/facility/$facilityId/settings/locations/": typeof AppFacilityFacilityIdSettingsLocationsIndexRoute;
+  "/facility/$facilityId/settings/my_questionnaires/": typeof AppFacilityFacilityIdSettingsMy_questionnairesIndexRoute;
   "/facility/$facilityId/settings/observation_definitions/": typeof AppFacilityFacilityIdSettingsObservation_definitionsIndexRoute;
   "/facility/$facilityId/settings/patient_identifier_config/": typeof AppFacilityFacilityIdSettingsPatient_identifier_configIndexRoute;
   "/facility/$facilityId/settings/product/": typeof AppFacilityFacilityIdSettingsProductIndexRoute;
@@ -2961,6 +3008,7 @@ export interface FileRoutesByFullPath {
   "/facility/$facilityId/settings/devices/$id/edit": typeof AppFacilityFacilityIdSettingsDevicesIdEditRoute;
   "/facility/$facilityId/settings/devices/$id/responses": typeof AppFacilityFacilityIdSettingsDevicesIdResponsesRoute;
   "/facility/$facilityId/settings/healthcare_services/$id/edit": typeof AppFacilityFacilityIdSettingsHealthcare_servicesIdEditRoute;
+  "/facility/$facilityId/settings/my_questionnaires/$id/edit": typeof AppFacilityFacilityIdSettingsMy_questionnairesIdEditRoute;
   "/facility/$facilityId/settings/observation_definitions/$observationSlug/edit": typeof AppFacilityFacilityIdSettingsObservation_definitionsObservationSlugEditRoute;
   "/facility/$facilityId/settings/patient_identifier_config/$id/edit": typeof AppFacilityFacilityIdSettingsPatient_identifier_configIdEditRoute;
   "/facility/$facilityId/settings/product/$id/edit": typeof AppFacilityFacilityIdSettingsProductIdEditRoute;
@@ -2991,6 +3039,7 @@ export interface FileRoutesByFullPath {
   "/facility/$facilityId/settings/charge_item_definitions/$slug/": typeof AppFacilityFacilityIdSettingsCharge_item_definitionsSlugIndexRoute;
   "/facility/$facilityId/settings/devices/$id/": typeof AppFacilityFacilityIdSettingsDevicesIdIndexRoute;
   "/facility/$facilityId/settings/healthcare_services/$id/": typeof AppFacilityFacilityIdSettingsHealthcare_servicesIdIndexRoute;
+  "/facility/$facilityId/settings/my_questionnaires/$id/": typeof AppFacilityFacilityIdSettingsMy_questionnairesIdIndexRoute;
   "/facility/$facilityId/settings/observation_definitions/$observationSlug/": typeof AppFacilityFacilityIdSettingsObservation_definitionsObservationSlugIndexRoute;
   "/facility/$facilityId/settings/patient_identifier_config/$id/": typeof AppFacilityFacilityIdSettingsPatient_identifier_configIdIndexRoute;
   "/facility/$facilityId/settings/product/$id/": typeof AppFacilityFacilityIdSettingsProductIdIndexRoute;
@@ -3015,6 +3064,7 @@ export interface FileRoutesByFullPath {
   "/facility/$facilityId/settings/activity_definitions/categories/$categorySlug/new": typeof AppFacilityFacilityIdSettingsActivity_definitionsCategoriesCategorySlugNewRoute;
   "/facility/$facilityId/settings/charge_item_definitions/categories/$slug/new": typeof AppFacilityFacilityIdSettingsCharge_item_definitionsCategoriesSlugNewRoute;
   "/facility/$facilityId/settings/devices/$id/questionnaire/$questionnaireId": typeof AppFacilityFacilityIdSettingsDevicesIdQuestionnaireQuestionnaireIdRoute;
+  "/facility/$facilityId/settings/my_questionnaires/$id/versions/$revisionId": typeof AppFacilityFacilityIdSettingsMy_questionnairesIdVersionsRevisionIdRoute;
   "/facility/$facilityId/settings/product_knowledge/categories/$categorySlug/new": typeof AppFacilityFacilityIdSettingsProduct_knowledgeCategoriesCategorySlugNewRoute;
   "/facility/$facilityId/settings/questionnaires/$id/versions/$revisionId": typeof AppFacilityFacilityIdSettingsQuestionnairesIdVersionsRevisionIdRoute;
   "/organization/$organizationId/patient/$patientId/diagnostic_reports/$diagnosticReportIds/print": typeof AppOrganizationOrganizationIdPatientPatientIdDiagnostic_reportsDiagnosticReportIdsPrintRoute;
@@ -3226,6 +3276,7 @@ export interface FileRoutesByTo {
   "/facility/$facilityId/settings/immunization-policies/$id": typeof AppFacilityFacilityIdSettingsImmunizationPoliciesIdRoute;
   "/facility/$facilityId/settings/immunization-policies/new": typeof AppFacilityFacilityIdSettingsImmunizationPoliciesNewRoute;
   "/facility/$facilityId/settings/locations/$id": typeof AppFacilityFacilityIdSettingsLocationsIdRoute;
+  "/facility/$facilityId/settings/my_questionnaires/new": typeof AppFacilityFacilityIdSettingsMy_questionnairesNewRoute;
   "/facility/$facilityId/settings/observation_definitions/new": typeof AppFacilityFacilityIdSettingsObservation_definitionsNewRoute;
   "/facility/$facilityId/settings/patient_identifier_config/new": typeof AppFacilityFacilityIdSettingsPatient_identifier_configNewRoute;
   "/facility/$facilityId/settings/questionnaire/$questionnaireId": typeof AppFacilityFacilityIdSettingsQuestionnaireQuestionnaireIdRoute;
@@ -3262,6 +3313,7 @@ export interface FileRoutesByTo {
   "/facility/$facilityId/settings/healthcare_services": typeof AppFacilityFacilityIdSettingsHealthcare_servicesIndexRoute;
   "/facility/$facilityId/settings/immunization-policies": typeof AppFacilityFacilityIdSettingsImmunizationPoliciesIndexRoute;
   "/facility/$facilityId/settings/locations": typeof AppFacilityFacilityIdSettingsLocationsIndexRoute;
+  "/facility/$facilityId/settings/my_questionnaires": typeof AppFacilityFacilityIdSettingsMy_questionnairesIndexRoute;
   "/facility/$facilityId/settings/observation_definitions": typeof AppFacilityFacilityIdSettingsObservation_definitionsIndexRoute;
   "/facility/$facilityId/settings/patient_identifier_config": typeof AppFacilityFacilityIdSettingsPatient_identifier_configIndexRoute;
   "/facility/$facilityId/settings/product": typeof AppFacilityFacilityIdSettingsProductIndexRoute;
@@ -3296,6 +3348,7 @@ export interface FileRoutesByTo {
   "/facility/$facilityId/settings/devices/$id/edit": typeof AppFacilityFacilityIdSettingsDevicesIdEditRoute;
   "/facility/$facilityId/settings/devices/$id/responses": typeof AppFacilityFacilityIdSettingsDevicesIdResponsesRoute;
   "/facility/$facilityId/settings/healthcare_services/$id/edit": typeof AppFacilityFacilityIdSettingsHealthcare_servicesIdEditRoute;
+  "/facility/$facilityId/settings/my_questionnaires/$id/edit": typeof AppFacilityFacilityIdSettingsMy_questionnairesIdEditRoute;
   "/facility/$facilityId/settings/observation_definitions/$observationSlug/edit": typeof AppFacilityFacilityIdSettingsObservation_definitionsObservationSlugEditRoute;
   "/facility/$facilityId/settings/patient_identifier_config/$id/edit": typeof AppFacilityFacilityIdSettingsPatient_identifier_configIdEditRoute;
   "/facility/$facilityId/settings/product/$id/edit": typeof AppFacilityFacilityIdSettingsProductIdEditRoute;
@@ -3326,6 +3379,7 @@ export interface FileRoutesByTo {
   "/facility/$facilityId/settings/charge_item_definitions/$slug": typeof AppFacilityFacilityIdSettingsCharge_item_definitionsSlugIndexRoute;
   "/facility/$facilityId/settings/devices/$id": typeof AppFacilityFacilityIdSettingsDevicesIdIndexRoute;
   "/facility/$facilityId/settings/healthcare_services/$id": typeof AppFacilityFacilityIdSettingsHealthcare_servicesIdIndexRoute;
+  "/facility/$facilityId/settings/my_questionnaires/$id": typeof AppFacilityFacilityIdSettingsMy_questionnairesIdIndexRoute;
   "/facility/$facilityId/settings/observation_definitions/$observationSlug": typeof AppFacilityFacilityIdSettingsObservation_definitionsObservationSlugIndexRoute;
   "/facility/$facilityId/settings/patient_identifier_config/$id": typeof AppFacilityFacilityIdSettingsPatient_identifier_configIdIndexRoute;
   "/facility/$facilityId/settings/product/$id": typeof AppFacilityFacilityIdSettingsProductIdIndexRoute;
@@ -3350,6 +3404,7 @@ export interface FileRoutesByTo {
   "/facility/$facilityId/settings/activity_definitions/categories/$categorySlug/new": typeof AppFacilityFacilityIdSettingsActivity_definitionsCategoriesCategorySlugNewRoute;
   "/facility/$facilityId/settings/charge_item_definitions/categories/$slug/new": typeof AppFacilityFacilityIdSettingsCharge_item_definitionsCategoriesSlugNewRoute;
   "/facility/$facilityId/settings/devices/$id/questionnaire/$questionnaireId": typeof AppFacilityFacilityIdSettingsDevicesIdQuestionnaireQuestionnaireIdRoute;
+  "/facility/$facilityId/settings/my_questionnaires/$id/versions/$revisionId": typeof AppFacilityFacilityIdSettingsMy_questionnairesIdVersionsRevisionIdRoute;
   "/facility/$facilityId/settings/product_knowledge/categories/$categorySlug/new": typeof AppFacilityFacilityIdSettingsProduct_knowledgeCategoriesCategorySlugNewRoute;
   "/facility/$facilityId/settings/questionnaires/$id/versions/$revisionId": typeof AppFacilityFacilityIdSettingsQuestionnairesIdVersionsRevisionIdRoute;
   "/organization/$organizationId/patient/$patientId/diagnostic_reports/$diagnosticReportIds/print": typeof AppOrganizationOrganizationIdPatientPatientIdDiagnostic_reportsDiagnosticReportIdsPrintRoute;
@@ -3521,6 +3576,7 @@ export interface FileRoutesById {
   "/_app/facility/$facilityId/settings/healthcare_services": typeof AppFacilityFacilityIdSettingsHealthcare_servicesRouteWithChildren;
   "/_app/facility/$facilityId/settings/immunization-policies": typeof AppFacilityFacilityIdSettingsImmunizationPoliciesRouteWithChildren;
   "/_app/facility/$facilityId/settings/locations": typeof AppFacilityFacilityIdSettingsLocationsRouteWithChildren;
+  "/_app/facility/$facilityId/settings/my_questionnaires": typeof AppFacilityFacilityIdSettingsMy_questionnairesRouteWithChildren;
   "/_app/facility/$facilityId/settings/observation_definitions": typeof AppFacilityFacilityIdSettingsObservation_definitionsRouteWithChildren;
   "/_app/facility/$facilityId/settings/patient_identifier_config": typeof AppFacilityFacilityIdSettingsPatient_identifier_configRouteWithChildren;
   "/_app/facility/$facilityId/settings/print-templates": typeof AppFacilityFacilityIdSettingsPrintTemplatesRoute;
@@ -3588,6 +3644,7 @@ export interface FileRoutesById {
   "/_app/facility/$facilityId/settings/immunization-policies/$id": typeof AppFacilityFacilityIdSettingsImmunizationPoliciesIdRoute;
   "/_app/facility/$facilityId/settings/immunization-policies/new": typeof AppFacilityFacilityIdSettingsImmunizationPoliciesNewRoute;
   "/_app/facility/$facilityId/settings/locations/$id": typeof AppFacilityFacilityIdSettingsLocationsIdRoute;
+  "/_app/facility/$facilityId/settings/my_questionnaires/new": typeof AppFacilityFacilityIdSettingsMy_questionnairesNewRoute;
   "/_app/facility/$facilityId/settings/observation_definitions/new": typeof AppFacilityFacilityIdSettingsObservation_definitionsNewRoute;
   "/_app/facility/$facilityId/settings/patient_identifier_config/new": typeof AppFacilityFacilityIdSettingsPatient_identifier_configNewRoute;
   "/_app/facility/$facilityId/settings/questionnaire/$questionnaireId": typeof AppFacilityFacilityIdSettingsQuestionnaireQuestionnaireIdRoute;
@@ -3624,6 +3681,7 @@ export interface FileRoutesById {
   "/_app/facility/$facilityId/settings/healthcare_services/": typeof AppFacilityFacilityIdSettingsHealthcare_servicesIndexRoute;
   "/_app/facility/$facilityId/settings/immunization-policies/": typeof AppFacilityFacilityIdSettingsImmunizationPoliciesIndexRoute;
   "/_app/facility/$facilityId/settings/locations/": typeof AppFacilityFacilityIdSettingsLocationsIndexRoute;
+  "/_app/facility/$facilityId/settings/my_questionnaires/": typeof AppFacilityFacilityIdSettingsMy_questionnairesIndexRoute;
   "/_app/facility/$facilityId/settings/observation_definitions/": typeof AppFacilityFacilityIdSettingsObservation_definitionsIndexRoute;
   "/_app/facility/$facilityId/settings/patient_identifier_config/": typeof AppFacilityFacilityIdSettingsPatient_identifier_configIndexRoute;
   "/_app/facility/$facilityId/settings/product/": typeof AppFacilityFacilityIdSettingsProductIndexRoute;
@@ -3658,6 +3716,7 @@ export interface FileRoutesById {
   "/_app/facility/$facilityId/settings/devices/$id/edit": typeof AppFacilityFacilityIdSettingsDevicesIdEditRoute;
   "/_app/facility/$facilityId/settings/devices/$id/responses": typeof AppFacilityFacilityIdSettingsDevicesIdResponsesRoute;
   "/_app/facility/$facilityId/settings/healthcare_services/$id/edit": typeof AppFacilityFacilityIdSettingsHealthcare_servicesIdEditRoute;
+  "/_app/facility/$facilityId/settings/my_questionnaires/$id/edit": typeof AppFacilityFacilityIdSettingsMy_questionnairesIdEditRoute;
   "/_app/facility/$facilityId/settings/observation_definitions/$observationSlug/edit": typeof AppFacilityFacilityIdSettingsObservation_definitionsObservationSlugEditRoute;
   "/_app/facility/$facilityId/settings/patient_identifier_config/$id/edit": typeof AppFacilityFacilityIdSettingsPatient_identifier_configIdEditRoute;
   "/_app/facility/$facilityId/settings/product/$id/edit": typeof AppFacilityFacilityIdSettingsProductIdEditRoute;
@@ -3688,6 +3747,7 @@ export interface FileRoutesById {
   "/_app/facility/$facilityId/settings/charge_item_definitions/$slug/": typeof AppFacilityFacilityIdSettingsCharge_item_definitionsSlugIndexRoute;
   "/_app/facility/$facilityId/settings/devices/$id/": typeof AppFacilityFacilityIdSettingsDevicesIdIndexRoute;
   "/_app/facility/$facilityId/settings/healthcare_services/$id/": typeof AppFacilityFacilityIdSettingsHealthcare_servicesIdIndexRoute;
+  "/_app/facility/$facilityId/settings/my_questionnaires/$id/": typeof AppFacilityFacilityIdSettingsMy_questionnairesIdIndexRoute;
   "/_app/facility/$facilityId/settings/observation_definitions/$observationSlug/": typeof AppFacilityFacilityIdSettingsObservation_definitionsObservationSlugIndexRoute;
   "/_app/facility/$facilityId/settings/patient_identifier_config/$id/": typeof AppFacilityFacilityIdSettingsPatient_identifier_configIdIndexRoute;
   "/_app/facility/$facilityId/settings/product/$id/": typeof AppFacilityFacilityIdSettingsProductIdIndexRoute;
@@ -3712,6 +3772,7 @@ export interface FileRoutesById {
   "/_app/facility/$facilityId/settings/activity_definitions/categories/$categorySlug/new": typeof AppFacilityFacilityIdSettingsActivity_definitionsCategoriesCategorySlugNewRoute;
   "/_app/facility/$facilityId/settings/charge_item_definitions/categories/$slug/new": typeof AppFacilityFacilityIdSettingsCharge_item_definitionsCategoriesSlugNewRoute;
   "/_app/facility/$facilityId/settings/devices/$id/questionnaire/$questionnaireId": typeof AppFacilityFacilityIdSettingsDevicesIdQuestionnaireQuestionnaireIdRoute;
+  "/_app/facility/$facilityId/settings/my_questionnaires/$id/versions/$revisionId": typeof AppFacilityFacilityIdSettingsMy_questionnairesIdVersionsRevisionIdRoute;
   "/_app/facility/$facilityId/settings/product_knowledge/categories/$categorySlug/new": typeof AppFacilityFacilityIdSettingsProduct_knowledgeCategoriesCategorySlugNewRoute;
   "/_app/facility/$facilityId/settings/questionnaires/$id/versions/$revisionId": typeof AppFacilityFacilityIdSettingsQuestionnairesIdVersionsRevisionIdRoute;
   "/_app/organization/$organizationId/patient/$patientId/diagnostic_reports/$diagnosticReportIds/print": typeof AppOrganizationOrganizationIdPatientPatientIdDiagnostic_reportsDiagnosticReportIdsPrintRoute;
@@ -3881,6 +3942,7 @@ export interface FileRouteTypes {
     | "/facility/$facilityId/settings/healthcare_services"
     | "/facility/$facilityId/settings/immunization-policies"
     | "/facility/$facilityId/settings/locations"
+    | "/facility/$facilityId/settings/my_questionnaires"
     | "/facility/$facilityId/settings/observation_definitions"
     | "/facility/$facilityId/settings/patient_identifier_config"
     | "/facility/$facilityId/settings/print-templates"
@@ -3948,6 +4010,7 @@ export interface FileRouteTypes {
     | "/facility/$facilityId/settings/immunization-policies/$id"
     | "/facility/$facilityId/settings/immunization-policies/new"
     | "/facility/$facilityId/settings/locations/$id"
+    | "/facility/$facilityId/settings/my_questionnaires/new"
     | "/facility/$facilityId/settings/observation_definitions/new"
     | "/facility/$facilityId/settings/patient_identifier_config/new"
     | "/facility/$facilityId/settings/questionnaire/$questionnaireId"
@@ -3984,6 +4047,7 @@ export interface FileRouteTypes {
     | "/facility/$facilityId/settings/healthcare_services/"
     | "/facility/$facilityId/settings/immunization-policies/"
     | "/facility/$facilityId/settings/locations/"
+    | "/facility/$facilityId/settings/my_questionnaires/"
     | "/facility/$facilityId/settings/observation_definitions/"
     | "/facility/$facilityId/settings/patient_identifier_config/"
     | "/facility/$facilityId/settings/product/"
@@ -4018,6 +4082,7 @@ export interface FileRouteTypes {
     | "/facility/$facilityId/settings/devices/$id/edit"
     | "/facility/$facilityId/settings/devices/$id/responses"
     | "/facility/$facilityId/settings/healthcare_services/$id/edit"
+    | "/facility/$facilityId/settings/my_questionnaires/$id/edit"
     | "/facility/$facilityId/settings/observation_definitions/$observationSlug/edit"
     | "/facility/$facilityId/settings/patient_identifier_config/$id/edit"
     | "/facility/$facilityId/settings/product/$id/edit"
@@ -4048,6 +4113,7 @@ export interface FileRouteTypes {
     | "/facility/$facilityId/settings/charge_item_definitions/$slug/"
     | "/facility/$facilityId/settings/devices/$id/"
     | "/facility/$facilityId/settings/healthcare_services/$id/"
+    | "/facility/$facilityId/settings/my_questionnaires/$id/"
     | "/facility/$facilityId/settings/observation_definitions/$observationSlug/"
     | "/facility/$facilityId/settings/patient_identifier_config/$id/"
     | "/facility/$facilityId/settings/product/$id/"
@@ -4072,6 +4138,7 @@ export interface FileRouteTypes {
     | "/facility/$facilityId/settings/activity_definitions/categories/$categorySlug/new"
     | "/facility/$facilityId/settings/charge_item_definitions/categories/$slug/new"
     | "/facility/$facilityId/settings/devices/$id/questionnaire/$questionnaireId"
+    | "/facility/$facilityId/settings/my_questionnaires/$id/versions/$revisionId"
     | "/facility/$facilityId/settings/product_knowledge/categories/$categorySlug/new"
     | "/facility/$facilityId/settings/questionnaires/$id/versions/$revisionId"
     | "/organization/$organizationId/patient/$patientId/diagnostic_reports/$diagnosticReportIds/print"
@@ -4283,6 +4350,7 @@ export interface FileRouteTypes {
     | "/facility/$facilityId/settings/immunization-policies/$id"
     | "/facility/$facilityId/settings/immunization-policies/new"
     | "/facility/$facilityId/settings/locations/$id"
+    | "/facility/$facilityId/settings/my_questionnaires/new"
     | "/facility/$facilityId/settings/observation_definitions/new"
     | "/facility/$facilityId/settings/patient_identifier_config/new"
     | "/facility/$facilityId/settings/questionnaire/$questionnaireId"
@@ -4319,6 +4387,7 @@ export interface FileRouteTypes {
     | "/facility/$facilityId/settings/healthcare_services"
     | "/facility/$facilityId/settings/immunization-policies"
     | "/facility/$facilityId/settings/locations"
+    | "/facility/$facilityId/settings/my_questionnaires"
     | "/facility/$facilityId/settings/observation_definitions"
     | "/facility/$facilityId/settings/patient_identifier_config"
     | "/facility/$facilityId/settings/product"
@@ -4353,6 +4422,7 @@ export interface FileRouteTypes {
     | "/facility/$facilityId/settings/devices/$id/edit"
     | "/facility/$facilityId/settings/devices/$id/responses"
     | "/facility/$facilityId/settings/healthcare_services/$id/edit"
+    | "/facility/$facilityId/settings/my_questionnaires/$id/edit"
     | "/facility/$facilityId/settings/observation_definitions/$observationSlug/edit"
     | "/facility/$facilityId/settings/patient_identifier_config/$id/edit"
     | "/facility/$facilityId/settings/product/$id/edit"
@@ -4383,6 +4453,7 @@ export interface FileRouteTypes {
     | "/facility/$facilityId/settings/charge_item_definitions/$slug"
     | "/facility/$facilityId/settings/devices/$id"
     | "/facility/$facilityId/settings/healthcare_services/$id"
+    | "/facility/$facilityId/settings/my_questionnaires/$id"
     | "/facility/$facilityId/settings/observation_definitions/$observationSlug"
     | "/facility/$facilityId/settings/patient_identifier_config/$id"
     | "/facility/$facilityId/settings/product/$id"
@@ -4407,6 +4478,7 @@ export interface FileRouteTypes {
     | "/facility/$facilityId/settings/activity_definitions/categories/$categorySlug/new"
     | "/facility/$facilityId/settings/charge_item_definitions/categories/$slug/new"
     | "/facility/$facilityId/settings/devices/$id/questionnaire/$questionnaireId"
+    | "/facility/$facilityId/settings/my_questionnaires/$id/versions/$revisionId"
     | "/facility/$facilityId/settings/product_knowledge/categories/$categorySlug/new"
     | "/facility/$facilityId/settings/questionnaires/$id/versions/$revisionId"
     | "/organization/$organizationId/patient/$patientId/diagnostic_reports/$diagnosticReportIds/print"
@@ -4577,6 +4649,7 @@ export interface FileRouteTypes {
     | "/_app/facility/$facilityId/settings/healthcare_services"
     | "/_app/facility/$facilityId/settings/immunization-policies"
     | "/_app/facility/$facilityId/settings/locations"
+    | "/_app/facility/$facilityId/settings/my_questionnaires"
     | "/_app/facility/$facilityId/settings/observation_definitions"
     | "/_app/facility/$facilityId/settings/patient_identifier_config"
     | "/_app/facility/$facilityId/settings/print-templates"
@@ -4644,6 +4717,7 @@ export interface FileRouteTypes {
     | "/_app/facility/$facilityId/settings/immunization-policies/$id"
     | "/_app/facility/$facilityId/settings/immunization-policies/new"
     | "/_app/facility/$facilityId/settings/locations/$id"
+    | "/_app/facility/$facilityId/settings/my_questionnaires/new"
     | "/_app/facility/$facilityId/settings/observation_definitions/new"
     | "/_app/facility/$facilityId/settings/patient_identifier_config/new"
     | "/_app/facility/$facilityId/settings/questionnaire/$questionnaireId"
@@ -4680,6 +4754,7 @@ export interface FileRouteTypes {
     | "/_app/facility/$facilityId/settings/healthcare_services/"
     | "/_app/facility/$facilityId/settings/immunization-policies/"
     | "/_app/facility/$facilityId/settings/locations/"
+    | "/_app/facility/$facilityId/settings/my_questionnaires/"
     | "/_app/facility/$facilityId/settings/observation_definitions/"
     | "/_app/facility/$facilityId/settings/patient_identifier_config/"
     | "/_app/facility/$facilityId/settings/product/"
@@ -4714,6 +4789,7 @@ export interface FileRouteTypes {
     | "/_app/facility/$facilityId/settings/devices/$id/edit"
     | "/_app/facility/$facilityId/settings/devices/$id/responses"
     | "/_app/facility/$facilityId/settings/healthcare_services/$id/edit"
+    | "/_app/facility/$facilityId/settings/my_questionnaires/$id/edit"
     | "/_app/facility/$facilityId/settings/observation_definitions/$observationSlug/edit"
     | "/_app/facility/$facilityId/settings/patient_identifier_config/$id/edit"
     | "/_app/facility/$facilityId/settings/product/$id/edit"
@@ -4744,6 +4820,7 @@ export interface FileRouteTypes {
     | "/_app/facility/$facilityId/settings/charge_item_definitions/$slug/"
     | "/_app/facility/$facilityId/settings/devices/$id/"
     | "/_app/facility/$facilityId/settings/healthcare_services/$id/"
+    | "/_app/facility/$facilityId/settings/my_questionnaires/$id/"
     | "/_app/facility/$facilityId/settings/observation_definitions/$observationSlug/"
     | "/_app/facility/$facilityId/settings/patient_identifier_config/$id/"
     | "/_app/facility/$facilityId/settings/product/$id/"
@@ -4768,6 +4845,7 @@ export interface FileRouteTypes {
     | "/_app/facility/$facilityId/settings/activity_definitions/categories/$categorySlug/new"
     | "/_app/facility/$facilityId/settings/charge_item_definitions/categories/$slug/new"
     | "/_app/facility/$facilityId/settings/devices/$id/questionnaire/$questionnaireId"
+    | "/_app/facility/$facilityId/settings/my_questionnaires/$id/versions/$revisionId"
     | "/_app/facility/$facilityId/settings/product_knowledge/categories/$categorySlug/new"
     | "/_app/facility/$facilityId/settings/questionnaires/$id/versions/$revisionId"
     | "/_app/organization/$organizationId/patient/$patientId/diagnostic_reports/$diagnosticReportIds/print"
@@ -5619,6 +5697,13 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof AppFacilityFacilityIdSettingsLocationsRouteImport;
       parentRoute: typeof AppFacilityFacilityIdSettingsRouteRoute;
     };
+    "/_app/facility/$facilityId/settings/my_questionnaires": {
+      id: "/_app/facility/$facilityId/settings/my_questionnaires";
+      path: "/my_questionnaires";
+      fullPath: "/facility/$facilityId/settings/my_questionnaires";
+      preLoaderRoute: typeof AppFacilityFacilityIdSettingsMy_questionnairesRouteImport;
+      parentRoute: typeof AppFacilityFacilityIdSettingsRouteRoute;
+    };
     "/_app/facility/$facilityId/settings/observation_definitions": {
       id: "/_app/facility/$facilityId/settings/observation_definitions";
       path: "/observation_definitions";
@@ -6115,6 +6200,20 @@ declare module "@tanstack/react-router" {
       fullPath: "/facility/$facilityId/settings/locations/$id";
       preLoaderRoute: typeof AppFacilityFacilityIdSettingsLocationsIdRouteImport;
       parentRoute: typeof AppFacilityFacilityIdSettingsLocationsRoute;
+    };
+    "/_app/facility/$facilityId/settings/my_questionnaires/": {
+      id: "/_app/facility/$facilityId/settings/my_questionnaires/";
+      path: "/";
+      fullPath: "/facility/$facilityId/settings/my_questionnaires/";
+      preLoaderRoute: typeof AppFacilityFacilityIdSettingsMy_questionnairesIndexRouteImport;
+      parentRoute: typeof AppFacilityFacilityIdSettingsMy_questionnairesRoute;
+    };
+    "/_app/facility/$facilityId/settings/my_questionnaires/new": {
+      id: "/_app/facility/$facilityId/settings/my_questionnaires/new";
+      path: "/new";
+      fullPath: "/facility/$facilityId/settings/my_questionnaires/new";
+      preLoaderRoute: typeof AppFacilityFacilityIdSettingsMy_questionnairesNewRouteImport;
+      parentRoute: typeof AppFacilityFacilityIdSettingsMy_questionnairesRoute;
     };
     "/_app/facility/$facilityId/settings/observation_definitions/": {
       id: "/_app/facility/$facilityId/settings/observation_definitions/";
@@ -6620,6 +6719,20 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof AppFacilityFacilityIdSettingsHealthcare_servicesIdEditRouteImport;
       parentRoute: typeof AppFacilityFacilityIdSettingsHealthcare_servicesRoute;
     };
+    "/_app/facility/$facilityId/settings/my_questionnaires/$id/": {
+      id: "/_app/facility/$facilityId/settings/my_questionnaires/$id/";
+      path: "/$id";
+      fullPath: "/facility/$facilityId/settings/my_questionnaires/$id/";
+      preLoaderRoute: typeof AppFacilityFacilityIdSettingsMy_questionnairesIdIndexRouteImport;
+      parentRoute: typeof AppFacilityFacilityIdSettingsMy_questionnairesRoute;
+    };
+    "/_app/facility/$facilityId/settings/my_questionnaires/$id/edit": {
+      id: "/_app/facility/$facilityId/settings/my_questionnaires/$id/edit";
+      path: "/$id/edit";
+      fullPath: "/facility/$facilityId/settings/my_questionnaires/$id/edit";
+      preLoaderRoute: typeof AppFacilityFacilityIdSettingsMy_questionnairesIdEditRouteImport;
+      parentRoute: typeof AppFacilityFacilityIdSettingsMy_questionnairesRoute;
+    };
     "/_app/facility/$facilityId/settings/observation_definitions/$observationSlug/": {
       id: "/_app/facility/$facilityId/settings/observation_definitions/$observationSlug/";
       path: "/$observationSlug";
@@ -6948,6 +7061,13 @@ declare module "@tanstack/react-router" {
       fullPath: "/facility/$facilityId/settings/devices/$id/questionnaire/$questionnaireId";
       preLoaderRoute: typeof AppFacilityFacilityIdSettingsDevicesIdQuestionnaireQuestionnaireIdRouteImport;
       parentRoute: typeof AppFacilityFacilityIdSettingsDevicesIdRoute;
+    };
+    "/_app/facility/$facilityId/settings/my_questionnaires/$id/versions/$revisionId": {
+      id: "/_app/facility/$facilityId/settings/my_questionnaires/$id/versions/$revisionId";
+      path: "/$id/versions/$revisionId";
+      fullPath: "/facility/$facilityId/settings/my_questionnaires/$id/versions/$revisionId";
+      preLoaderRoute: typeof AppFacilityFacilityIdSettingsMy_questionnairesIdVersionsRevisionIdRouteImport;
+      parentRoute: typeof AppFacilityFacilityIdSettingsMy_questionnairesRoute;
     };
     "/_app/facility/$facilityId/settings/product_knowledge/categories/$categorySlug/": {
       id: "/_app/facility/$facilityId/settings/product_knowledge/categories/$categorySlug/";
@@ -7683,6 +7803,33 @@ const AppFacilityFacilityIdSettingsLocationsRouteWithChildren =
     AppFacilityFacilityIdSettingsLocationsRouteChildren,
   );
 
+interface AppFacilityFacilityIdSettingsMy_questionnairesRouteChildren {
+  AppFacilityFacilityIdSettingsMy_questionnairesNewRoute: typeof AppFacilityFacilityIdSettingsMy_questionnairesNewRoute;
+  AppFacilityFacilityIdSettingsMy_questionnairesIndexRoute: typeof AppFacilityFacilityIdSettingsMy_questionnairesIndexRoute;
+  AppFacilityFacilityIdSettingsMy_questionnairesIdEditRoute: typeof AppFacilityFacilityIdSettingsMy_questionnairesIdEditRoute;
+  AppFacilityFacilityIdSettingsMy_questionnairesIdIndexRoute: typeof AppFacilityFacilityIdSettingsMy_questionnairesIdIndexRoute;
+  AppFacilityFacilityIdSettingsMy_questionnairesIdVersionsRevisionIdRoute: typeof AppFacilityFacilityIdSettingsMy_questionnairesIdVersionsRevisionIdRoute;
+}
+
+const AppFacilityFacilityIdSettingsMy_questionnairesRouteChildren: AppFacilityFacilityIdSettingsMy_questionnairesRouteChildren =
+  {
+    AppFacilityFacilityIdSettingsMy_questionnairesNewRoute:
+      AppFacilityFacilityIdSettingsMy_questionnairesNewRoute,
+    AppFacilityFacilityIdSettingsMy_questionnairesIndexRoute:
+      AppFacilityFacilityIdSettingsMy_questionnairesIndexRoute,
+    AppFacilityFacilityIdSettingsMy_questionnairesIdEditRoute:
+      AppFacilityFacilityIdSettingsMy_questionnairesIdEditRoute,
+    AppFacilityFacilityIdSettingsMy_questionnairesIdIndexRoute:
+      AppFacilityFacilityIdSettingsMy_questionnairesIdIndexRoute,
+    AppFacilityFacilityIdSettingsMy_questionnairesIdVersionsRevisionIdRoute:
+      AppFacilityFacilityIdSettingsMy_questionnairesIdVersionsRevisionIdRoute,
+  };
+
+const AppFacilityFacilityIdSettingsMy_questionnairesRouteWithChildren =
+  AppFacilityFacilityIdSettingsMy_questionnairesRoute._addFileChildren(
+    AppFacilityFacilityIdSettingsMy_questionnairesRouteChildren,
+  );
+
 interface AppFacilityFacilityIdSettingsObservation_definitionsRouteChildren {
   AppFacilityFacilityIdSettingsObservation_definitionsNewRoute: typeof AppFacilityFacilityIdSettingsObservation_definitionsNewRoute;
   AppFacilityFacilityIdSettingsObservation_definitionsIndexRoute: typeof AppFacilityFacilityIdSettingsObservation_definitionsIndexRoute;
@@ -7904,6 +8051,7 @@ interface AppFacilityFacilityIdSettingsRouteRouteChildren {
   AppFacilityFacilityIdSettingsHealthcare_servicesRoute: typeof AppFacilityFacilityIdSettingsHealthcare_servicesRouteWithChildren;
   AppFacilityFacilityIdSettingsImmunizationPoliciesRoute: typeof AppFacilityFacilityIdSettingsImmunizationPoliciesRouteWithChildren;
   AppFacilityFacilityIdSettingsLocationsRoute: typeof AppFacilityFacilityIdSettingsLocationsRouteWithChildren;
+  AppFacilityFacilityIdSettingsMy_questionnairesRoute: typeof AppFacilityFacilityIdSettingsMy_questionnairesRouteWithChildren;
   AppFacilityFacilityIdSettingsObservation_definitionsRoute: typeof AppFacilityFacilityIdSettingsObservation_definitionsRouteWithChildren;
   AppFacilityFacilityIdSettingsPatient_identifier_configRoute: typeof AppFacilityFacilityIdSettingsPatient_identifier_configRouteWithChildren;
   AppFacilityFacilityIdSettingsPrintTemplatesRoute: typeof AppFacilityFacilityIdSettingsPrintTemplatesRoute;
@@ -7944,6 +8092,8 @@ const AppFacilityFacilityIdSettingsRouteRouteChildren: AppFacilityFacilityIdSett
       AppFacilityFacilityIdSettingsImmunizationPoliciesRouteWithChildren,
     AppFacilityFacilityIdSettingsLocationsRoute:
       AppFacilityFacilityIdSettingsLocationsRouteWithChildren,
+    AppFacilityFacilityIdSettingsMy_questionnairesRoute:
+      AppFacilityFacilityIdSettingsMy_questionnairesRouteWithChildren,
     AppFacilityFacilityIdSettingsObservation_definitionsRoute:
       AppFacilityFacilityIdSettingsObservation_definitionsRouteWithChildren,
     AppFacilityFacilityIdSettingsPatient_identifier_configRoute:
