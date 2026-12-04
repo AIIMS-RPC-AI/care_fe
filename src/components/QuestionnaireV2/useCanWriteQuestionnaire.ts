@@ -1,10 +1,14 @@
+import { useQuery } from "@tanstack/react-query";
+
 import { getPermissions } from "@/common/Permissions";
 
 import { usePermissions } from "@/context/PermissionContext";
 
 import { useCurrentFacilitySilently } from "@/pages/Facility/utils/useCurrentFacility";
 
+import facilityOrganizationApi from "@/types/facilityOrganization/facilityOrganizationApi";
 import { QuestionnaireScope } from "@/types/questionnaire/questionnaire";
+import query from "@/Utils/request/query";
 
 /**
  * Whether the current user may mutate questionnaires in `scope`, mirroring the
@@ -24,8 +28,37 @@ export function useCanWriteQuestionnaire(scope: QuestionnaireScope): {
   const { hasPermission, isSuperAdmin } = usePermissions();
   const { facility, isFacilityLoading } = useCurrentFacilitySilently();
 
+  // A department form: the user's permissions in that department and its ancestors, as the
+  // backend checks them (`permissions` on the organization's retrieve).
+  const orgId =
+    scope.authContext === "facility_organization"
+      ? scope.facilityOrganizationId
+      : undefined;
+  const { data: org, isLoading: isOrgLoading } = useQuery({
+    queryKey: ["facilityOrganization", orgId],
+    queryFn: query(facilityOrganizationApi.get, {
+      pathParams: {
+        facilityId: facility?.id ?? "",
+        organizationId: orgId ?? "",
+      },
+    }),
+    enabled: !!orgId && !!facility?.id,
+  });
+
   if (scope.authContext === "instance") {
     return { canWrite: isSuperAdmin, isLoading: false };
+  }
+
+  if (scope.authContext === "facility_organization") {
+    const p = getPermissions(hasPermission, org?.permissions ?? []);
+    return {
+      canWrite:
+        isSuperAdmin ||
+        p.canWriteQuestionnaire ||
+        p.canEditQuestionnaireDraft ||
+        p.canPublishQuestionnaire,
+      isLoading: isFacilityLoading || isOrgLoading,
+    };
   }
 
   const { canWriteQuestionnaire, canWritePersonalQuestionnaire } =

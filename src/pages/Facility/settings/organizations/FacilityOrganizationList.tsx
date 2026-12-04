@@ -13,9 +13,11 @@ import {
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 import Page from "@/components/Common/Page";
+import { QuestionnaireListPage } from "@/components/QuestionnaireV2/manage/QuestionnaireListPage";
 
 import query from "@/Utils/request/query";
 import { navigate } from "@/lib/router/navigate";
+import { departmentQuestionnaireScope } from "@/pages/Facility/settings/questionnaireScope";
 import useCurrentFacility from "@/pages/Facility/utils/useCurrentFacility";
 import {
   FacilityOrganizationParent,
@@ -97,6 +99,11 @@ export default function FacilityOrganizationList({
             title: t("users"),
             value: "users",
           },
+          {
+            path: `/facility/${facilityId}/settings/departments/${organizationId}/questionnaires`,
+            title: t("questionnaire_other"),
+            value: "questionnaires",
+          },
         ]
       : []),
     {
@@ -154,7 +161,7 @@ export default function FacilityOrganizationList({
               onToggleExpand={handleToggleExpand}
               onOrganizationSelect={handleOrganizationSelect}
             />
-            <div className="flex-1 space-y-3 sm:space-y-4 rounded-lg md:shadow-lg overflow-hidden ml-0 md:ml-4 md:bg-white">
+            <div className="flex-1 min-w-0 space-y-3 sm:space-y-4 rounded-lg md:shadow-lg overflow-hidden ml-0 md:ml-4 md:bg-white">
               {organizationId && (
                 <div className="md:pt-4 flex items-center mx-auto max-w-4xl">
                   <Breadcrumb className="md:px-5 md:pt-5">
@@ -249,9 +256,16 @@ export default function FacilityOrganizationList({
                   </>
                 )}
                 <div className="mt-4">
-                  {(currentTab === "users" ||
-                    currentTab === "service_accounts") &&
-                  organizationId ? (
+                  {currentTab === "questionnaires" && organizationId ? (
+                    <QuestionnaireListPage
+                      scope={departmentQuestionnaireScope(
+                        facilityId,
+                        organizationId,
+                      )}
+                    />
+                  ) : (currentTab === "users" ||
+                      currentTab === "service_accounts") &&
+                    organizationId ? (
                     <FacilityOrganizationUsers
                       id={organizationId}
                       facilityId={facilityId}

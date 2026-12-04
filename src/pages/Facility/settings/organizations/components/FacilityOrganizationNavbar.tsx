@@ -141,7 +141,7 @@ export default function FacilityOrganizationNavbar({
   const topLevelOrganizations = allOrganizations?.results || [];
 
   return (
-    <div className="min-w-64 shadow-lg bg-white rounded-lg hidden md:block">
+    <div className="w-64 shrink-0 shadow-lg bg-white rounded-lg hidden md:block">
       <ScrollArea className="h-[calc(100vh-14rem)]">
         <div className="p-4">
           {isLoadingOrganizations ? (
