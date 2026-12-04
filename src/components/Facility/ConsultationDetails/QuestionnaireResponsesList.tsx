@@ -35,6 +35,7 @@ import React, { useEffect, useState } from "react";
 
 import ConfirmActionDialog from "@/components/Common/ConfirmActionDialog";
 import { CardListSkeleton } from "@/components/Common/SkeletonLoading";
+import { LinkedRecordsChoice } from "@/components/Facility/ConsultationDetails/LinkedRecordsChoice";
 import { ClinicalListError } from "@/components/Patient/Common/ClinicalListError";
 import {
   editableQuestionnaireId,
@@ -53,11 +54,13 @@ import {
   QuestionnaireResponseStatus,
 } from "@/types/questionnaire/questionnaireResponse";
 import questionnaireResponseApi from "@/types/questionnaire/questionnaireResponseApi";
+import { useBatchRequest } from "@/Utils/request/batch";
 import mutate from "@/Utils/request/mutate";
 import query from "@/Utils/request/query";
 import {
   useInfiniteQuery,
   useMutation,
+  useQuery,
   useQueryClient,
 } from "@tanstack/react-query";
 import { t } from "i18next";
@@ -510,6 +513,7 @@ function ResponseActionsMenu({
   // too, who have no staff user.
   const { user } = useAuthContext();
   const [showConfirmDialog, setShowConfirmDialog] = useState(false);
+  const [markLinked, setMarkLinked] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const fullPath = usePathname();
   const routeScope = fullPath.match(/^\/(facility|organization)\/[^/]+/)?.[0];
@@ -553,6 +557,58 @@ function ResponseActionsMenu({
       setShowConfirmDialog(false);
     },
   });
+
+  // The records this note's structured sections created in the same submission
+  // (diagnoses, prescriptions...). Marking the note alone leaves them live.
+  const submissionQuery = useQuery({
+    queryKey: [
+      "questionnaireResponses",
+      patientId,
+      "submission",
+      item.form_submission,
+    ],
+    queryFn: query(questionnaireResponseApi.list, {
+      pathParams: { patientId },
+      queryParams: { form_submission: item.form_submission, limit: 100 },
+    }),
+    enabled: showConfirmDialog && !!item.form_submission,
+  });
+  const submissionResponses = submissionQuery.data;
+  // Confirm waits for the linked records: a note-only mark would leave them live.
+  const linkedPending = !!item.form_submission && !submissionQuery.isSuccess;
+  const linkedIncomplete =
+    !!submissionResponses &&
+    submissionResponses.count > submissionResponses.results.length;
+  const siblings = (submissionResponses?.results ?? []).filter(
+    (response) =>
+      response.id !== item.id &&
+      !response.questionnaire &&
+      response.status !== QuestionnaireResponseStatus.EnteredInError,
+  );
+  const { mutate: markSubmission, isPending: isMarkingSubmission } =
+    useBatchRequest({
+      onSuccess: () => {
+        toast.success(t("vg_eie_linked_records_marked"));
+        // The voided diagnoses, prescriptions... live in other lists too.
+        queryClient.invalidateQueries();
+        setShowConfirmDialog(false);
+      },
+    });
+  const markEnteredInError = () => {
+    if (!markLinked || siblings.length === 0) {
+      updateStatus({ status: QuestionnaireResponseStatus.EnteredInError });
+      return;
+    }
+    // One atomic batch: the note and its records are marked together or not at all.
+    markSubmission(
+      [item, ...siblings].map((response) => ({
+        api: questionnaireResponseApi.update,
+        pathParams: { patientId, responseId: response.id },
+        body: { status: QuestionnaireResponseStatus.EnteredInError },
+        referenceId: response.id,
+      })),
+    );
+  };
 
   if (isEnteredInError) {
     return null;
@@ -609,7 +665,10 @@ function ResponseActionsMenu({
                 </HrefLink>
               )}
               <DropdownMenuItem
-                onSelect={() => setShowConfirmDialog(true)}
+                onSelect={() => {
+                  setMarkLinked(true);
+                  setShowConfirmDialog(true);
+                }}
                 className="text-red-500 focus:text-red-700"
               >
                 <BanIcon className="size-4" />
@@ -624,16 +683,31 @@ function ResponseActionsMenu({
         open={showConfirmDialog && !readOnly}
         onOpenChange={setShowConfirmDialog}
         title={t("mark_as_entered_in_error")}
-        description={t("questionnaire_response_entered_in_error_warning")}
+        description={
+          <>
+            {t("questionnaire_response_entered_in_error_warning")}
+            {(submissionQuery.isError || linkedIncomplete) && (
+              <span className="mt-3 block text-sm text-red-700">
+                {t("vg_eie_linked_records_load_failed")}
+              </span>
+            )}
+            {siblings.length > 0 && (
+              <LinkedRecordsChoice
+                siblings={siblings}
+                checked={markLinked}
+                onCheckedChange={setMarkLinked}
+              />
+            )}
+          </>
+        }
         onConfirm={() => {
-          if (!readOnly)
-            updateStatus({
-              status: QuestionnaireResponseStatus.EnteredInError,
-            });
+          if (!readOnly) markEnteredInError();
         }}
         confirmText={t("confirm")}
         variant="destructive"
-        disabled={isPending}
+        disabled={
+          isPending || isMarkingSubmission || linkedPending || linkedIncomplete
+        }
       />
     </>
   );
