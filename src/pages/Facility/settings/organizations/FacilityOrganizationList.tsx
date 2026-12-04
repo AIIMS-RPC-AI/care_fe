@@ -19,9 +19,11 @@ import { CareUIPageTitle } from "@/components/ui/typography";
 
 import Page from "@/components/Common/Page";
 import { TreeLayout } from "@/components/Common/TreeLayout";
+import { QuestionnaireListPage } from "@/components/QuestionnaireV2/manage/QuestionnaireListPage";
 
 import query from "@/Utils/request/query";
 import { navigate } from "@/lib/router/navigate";
+import { departmentQuestionnaireScope } from "@/pages/Facility/settings/questionnaireScope";
 import useCurrentFacility from "@/pages/Facility/utils/useCurrentFacility";
 import {
   FacilityOrganizationParent,
@@ -110,6 +112,11 @@ export default function FacilityOrganizationList({
           {
             title: t("users"),
             value: "users",
+          },
+          {
+            path: `/facility/${facilityId}/settings/departments/${organizationId}/questionnaires`,
+            title: t("questionnaire_other"),
+            value: "questionnaires",
           },
         ]
       : []),
@@ -266,9 +273,16 @@ export default function FacilityOrganizationList({
                   </>
                 )}
                 <div className={organizationId ? "mt-4" : undefined}>
-                  {(currentTab === "users" ||
-                    currentTab === "service_accounts") &&
-                  organizationId ? (
+                  {currentTab === "questionnaires" && organizationId ? (
+                    <QuestionnaireListPage
+                      scope={departmentQuestionnaireScope(
+                        facilityId,
+                        organizationId,
+                      )}
+                    />
+                  ) : (currentTab === "users" ||
+                      currentTab === "service_accounts") &&
+                    organizationId ? (
                     <FacilityOrganizationUsers
                       id={organizationId}
                       facilityId={facilityId}

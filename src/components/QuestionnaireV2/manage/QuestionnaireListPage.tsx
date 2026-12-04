@@ -94,6 +94,7 @@ export function QuestionnaireListPage({
         status: qParams.status,
         subject_type: qParams.subject_type,
         facility: scope.facilityId,
+        facility_organization: scope.facilityOrganizationId,
         auth_context: scope.authContext,
       },
     }),
@@ -200,7 +201,7 @@ export function QuestionnaireListPage({
                 <TableHead className="w-2/6 bg-secondary">
                   {t("title")}
                 </TableHead>
-                <TableHead className="w-1/6 bg-secondary">
+                <TableHead className="w-32 bg-secondary">
                   {t("subject_type")}
                 </TableHead>
                 <TableHead className="w-4/6 bg-secondary">
