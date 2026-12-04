@@ -6076,6 +6076,7 @@
   "vg_eie_linked_records_title": "Records saved with this note:",
   "vg_eie_mark_linked_records": "Also mark these records as entered in error",
   "vg_eie_record_unchanged": "(its record is not changed)",
+  "vg_generate_from_pdf_blank_confirm": "I confirm this PDF is a blank form with no patient data.",
   "vg_my_questionnaires": "My questionnaires",
   "video_not_supported": "Your browser does not support video playback.",
   "view": "View",
