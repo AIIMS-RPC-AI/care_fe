@@ -42,6 +42,7 @@ interface SettingsPermissions {
   canListTemplate: boolean;
   canReadImmunizationPolicy: boolean;
   canManageReferralAvailability: boolean;
+  canWritePersonalQuestionnaire: boolean;
 }
 
 interface SettingsPage {
@@ -131,6 +132,12 @@ const SETTINGS_GROUPS: SettingsGroup[] = [
         path: "settings/questionnaires",
         title: "questionnaire_other",
         icon: ClipboardList,
+      },
+      {
+        path: "settings/my_questionnaires",
+        title: "vg_my_questionnaires",
+        icon: ClipboardList,
+        permission: "canWritePersonalQuestionnaire",
       },
       { path: "settings/valuesets", title: "valuesets", icon: ListChecks },
       {

@@ -66,12 +66,13 @@ export function ResponseTemplatesButton({
   const { data, isLoading } = useQuery({
     queryKey: [
       "questionnaire_response_templates",
-      questionnaire.slug,
+      questionnaire.id,
       facilityId,
     ],
     queryFn: query(questionnaireResponseTemplateApi.list, {
       queryParams: {
-        questionnaire: questionnaire.slug,
+        // The id, not the slug: personal forms share slugs across doctors.
+        questionnaire: questionnaire.id,
         key_filter: "questionnaire",
         facility: facilityId ?? "",
         limit: 50,
@@ -199,7 +200,7 @@ export function ResponseTemplatesButton({
       )}
       {saving && (
         <SaveResponseTemplateDialog
-          questionnaireSlug={questionnaire.slug}
+          questionnaireId={questionnaire.id}
           facilityId={facilityId}
           answers={saveAnswers}
           onClose={() => setSaving(false)}

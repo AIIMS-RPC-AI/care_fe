@@ -28,12 +28,13 @@ export function useCanWriteQuestionnaire(scope: QuestionnaireScope): {
     return { canWrite: isSuperAdmin, isLoading: false };
   }
 
-  const { canWriteQuestionnaire } = getPermissions(
-    hasPermission,
-    scope.authContext === "user"
-      ? (facility?.permissions ?? [])
-      : (facility?.root_org_permissions ?? []),
-  );
+  const { canWriteQuestionnaire, canWritePersonalQuestionnaire } =
+    getPermissions(
+      hasPermission,
+      scope.authContext === "user"
+        ? (facility?.permissions ?? [])
+        : (facility?.root_org_permissions ?? []),
+    );
 
   // Form Editor / Form Publisher (vg_care_qgov) are granted per department, so
   // for a department form look at every org's permissions; the backend still
@@ -48,8 +49,10 @@ export function useCanWriteQuestionnaire(scope: QuestionnaireScope): {
   return {
     canWrite:
       canWriteQuestionnaire ||
-      canEditQuestionnaireDraft ||
-      canPublishQuestionnaire,
+      // Personal forms (vg_care_qgov): any membership in the facility with this permission.
+      (scope.authContext === "user"
+        ? canWritePersonalQuestionnaire
+        : canEditQuestionnaireDraft || canPublishQuestionnaire),
     isLoading: isFacilityLoading,
   };
 }

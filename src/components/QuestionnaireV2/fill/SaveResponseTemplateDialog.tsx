@@ -50,12 +50,12 @@ type TemplateAnswers = NonNullable<
  * the facility (the backend extends that to its sub-departments).
  */
 export function SaveResponseTemplateDialog({
-  questionnaireSlug,
+  questionnaireId,
   facilityId,
   answers,
   onClose,
 }: {
-  questionnaireSlug: string;
+  questionnaireId: string;
   facilityId: string;
   answers: TemplateAnswers;
   onClose: () => void;
@@ -105,7 +105,7 @@ export function SaveResponseTemplateDialog({
     save({
       name: values.name,
       description: values.description,
-      questionnaire: questionnaireSlug,
+      questionnaire: questionnaireId,
       facility: facilityId,
       template_data: { questionnaire: answers },
       users: [authUser.username],
