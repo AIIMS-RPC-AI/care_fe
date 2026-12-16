@@ -156,6 +156,25 @@ export interface TemplateConfig {
   meta?: Record<string, string>;
 }
 
+/**
+ * Opt-in vg input controls, kept in the free-form `styling_metadata`.
+ * Absent, a question renders as stock CARE.
+ * - `vg_stepper` (integer/decimal): − and + buttons.
+ * - `vg_vas` (integer/decimal): visual analogue scale from vg_min to vg_max.
+ * - `vg_paired` (group of two integer questions): one "120 / 80" box.
+ */
+export type VgControlHint = {
+  vg_control?: "vg_stepper" | "vg_vas" | "vg_paired" | "vg_partial_date";
+  vg_min?: number;
+  vg_max?: number;
+  vg_step?: number;
+  /** Digits after the point for a decimal stepper (default 2). */
+  vg_decimals?: number;
+  /** VAS end labels. */
+  vg_anchor_min?: string;
+  vg_anchor_max?: string;
+};
+
 export interface Question {
   id: string;
   link_id: string;
@@ -167,7 +186,7 @@ export interface Question {
   styling_metadata?: {
     classes?: string;
     containerClasses?: string;
-  };
+  } & VgControlHint;
   required?: boolean;
   is_component?: boolean;
   collect_time?: boolean;

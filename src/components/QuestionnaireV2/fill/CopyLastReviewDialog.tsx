@@ -13,6 +13,8 @@ import {
 } from "@/components/ui/dialog";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 
+import { formatPartialDate } from "@/components/Questionnaire/ResourceResponses/response";
+
 import { formatDateTime } from "@/Utils/utils";
 import type { ResponseValue } from "@/types/questionnaire/form";
 
@@ -25,9 +27,11 @@ function valueText(entry: ResponseValue, t: (key: string) => string): string {
       ? t(value ? "yes" : "no")
       : value instanceof Date
         ? formatDateTime(value.toISOString())
-        : value !== undefined
-          ? String(value)
-          : (coding?.display ?? coding?.code ?? "");
+        : entry.type === "date" && typeof value === "string"
+          ? (formatPartialDate(value) ?? value)
+          : value !== undefined
+            ? String(value)
+            : (coding?.display ?? coding?.code ?? "");
   return unit ? `${text} ${unit.display ?? unit.code}` : text;
 }
 

@@ -27,7 +27,7 @@ export type ResponseValue =
   | RV<"number", number | string | undefined>
   | RV<"boolean", boolean | undefined>
   | RV<"dateTime", Date | undefined>
-  | RV<"date", Date | undefined>
+  | RV<"date", Date | string | undefined> // string: partial "YYYY" / "YYYY-MM"
   | RV<"quantity", number | undefined>
   | RV<"allergy_intolerance", AllergyIntoleranceRequest[]>
   | RV<"medication_request", MedicationRequestCreate[]>

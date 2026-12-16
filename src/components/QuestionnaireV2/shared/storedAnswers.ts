@@ -29,6 +29,9 @@ function localDate(text: string): string {
   return /^\d{4}-\d{2}-\d{2}$/.test(text) ? `${text}T00:00:00` : text;
 }
 
+/** A year or year-month answer, kept as the string it was stored as. */
+const PARTIAL_DATE = /^\d{4}(-\d{2})?$/;
+
 /** The submit stores HH:mm:ss; the time input writes HH:mm. */
 const WHOLE_MINUTE = /^(\d{2}:\d{2}):00$/;
 
@@ -75,6 +78,9 @@ export function restoreStoredValue(
     }
     case "date":
     case "dateTime": {
+      if (question.type === "date" && text && PARTIAL_DATE.test(text)) {
+        return { ...codes, type: "date", value: text };
+      }
       const date =
         raw instanceof Date
           ? raw

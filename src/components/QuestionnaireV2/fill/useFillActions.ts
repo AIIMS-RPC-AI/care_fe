@@ -124,7 +124,7 @@ type CoercionResult =
 const TIME_PATTERN = /^([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?$/;
 
 /** Convert scalar answers to the same values their inputs store. */
-function coerceResponseValue(
+export function coerceResponseValue(
   question: Question,
   raw: string | number | boolean,
 ): CoercionResult {
@@ -167,10 +167,23 @@ function coerceResponseValue(
     }
 
     case "date": {
+      // A question that allows partial dates takes "YYYY" or "YYYY-MM" too,
+      // kept as typed, as its input stores them.
+      const partial =
+        question.styling_metadata?.vg_control === "vg_partial_date";
+      if (
+        partial &&
+        typeof raw === "string" &&
+        /^\d{4}(-(0[1-9]|1[0-2]))?$/.test(raw)
+      ) {
+        return { ok: true, value: { type: "date", value: raw } };
+      }
       if (typeof raw !== "string" || !z.iso.date().safeParse(raw).success) {
         return {
           ok: false,
-          error: `Question "${question.link_id}" expects a date in YYYY-MM-DD format`,
+          error: partial
+            ? `Question "${question.link_id}" expects a date as YYYY-MM-DD, YYYY-MM or YYYY`
+            : `Question "${question.link_id}" expects a date in YYYY-MM-DD format`,
         };
       }
       // Date-only ISO strings otherwise parse as UTC and can display the
@@ -721,7 +734,7 @@ export function useFillActions({
           values: {
             type: "array of string|number|boolean|object",
             description:
-              "One scalar per repeat, or one request object per structured row (time_of_death uses ISO datetime strings). Date: YYYY-MM-DD; dateTime: YYYY-MM-DDTHH:mm[:ss] with optional timezone; time: HH:mm[:ss]. An empty array leaves diagnosis, symptom, and allergy_intolerance rows unchanged; it clears other answers.",
+              "One scalar per repeat, or one request object per structured row (time_of_death uses ISO datetime strings). Date: YYYY-MM-DD (YYYY-MM or YYYY where the question allows partial dates); dateTime: YYYY-MM-DDTHH:mm[:ss] with optional timezone; time: HH:mm[:ss]. An empty array leaves diagnosis, symptom, and allergy_intolerance rows unchanged; it clears other answers.",
             required: true,
           },
           note: {

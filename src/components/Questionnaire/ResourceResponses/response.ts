@@ -8,6 +8,15 @@ import {
   ResourceQuestionnaireResponse,
 } from "@/types/questionnaire/resourceQuestionnaireResponseApi";
 
+/** A partial date keeps its precision: "2019" → "2019", "2019-03" → "03/2019".
+ *  Undefined for anything else, which the caller formats as a full date. */
+export function formatPartialDate(value: string): string | undefined {
+  if (/^\d{4}$/.test(value)) return value;
+  if (/^\d{4}-\d{2}$/.test(value))
+    return `${value.slice(5)}/${value.slice(0, 4)}`;
+  return undefined;
+}
+
 export function formatResponseValue(
   answer: ResourceQuestionnaireAnswerValue,
   question: Question,
@@ -18,7 +27,7 @@ export function formatResponseValue(
     if (question.type === "boolean") {
       value = ["true", "1"].includes(value.toLowerCase()) ? t("yes") : t("no");
     } else if (question.type === "date") {
-      value = dayjs(value).format("DD/MM/YYYY");
+      value = formatPartialDate(value) ?? dayjs(value).format("DD/MM/YYYY");
     } else if (question.type === "dateTime") {
       const date = dayjs(value);
       value = date.format(

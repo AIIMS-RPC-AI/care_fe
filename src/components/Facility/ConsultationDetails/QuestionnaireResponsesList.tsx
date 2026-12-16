@@ -37,6 +37,7 @@ import ConfirmActionDialog from "@/components/Common/ConfirmActionDialog";
 import { CardListSkeleton } from "@/components/Common/SkeletonLoading";
 import { LinkedRecordsChoice } from "@/components/Facility/ConsultationDetails/LinkedRecordsChoice";
 import { ClinicalListError } from "@/components/Patient/Common/ClinicalListError";
+import { formatPartialDate } from "@/components/Questionnaire/ResourceResponses/response";
 import {
   editableQuestionnaireId,
   isWithinEditWindow,
@@ -130,7 +131,9 @@ export function formatValue(
         ? formatDateTime(value.toISOString(), "hh:mm A; DD/MM/YYYY")
         : formatDateTime(value.toString(), "hh:mm A; DD/MM/YYYY");
     case "date":
-      return formatDateTime(value.toString());
+      return (
+        formatPartialDate(value.toString()) ?? formatDateTime(value.toString())
+      );
     case "decimal":
     case "integer":
       return typeof value === "number" ? value.toString() : value.toString();

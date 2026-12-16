@@ -24,6 +24,10 @@ export function serializeResponseValues(
 ): SubmitResultValue[] {
   const answered = values.filter(entryIsAnswered);
   return answered.map((entry) => {
+    // A partial date ("2019", "2019-03") is stored as typed, as FHIR does.
+    if (entry.type === "date" && typeof entry.value === "string") {
+      return { value: entry.value };
+    }
     if (entry.type === "date" && entry.value) {
       const date = new Date(entry.value);
       if (isNaN(date.getTime())) {

@@ -38,7 +38,9 @@ export function reviveDraftResponses(
       const raw = (entry as { value?: unknown }).value;
       if (
         (entry.type === "date" || entry.type === "dateTime") &&
-        typeof raw === "string"
+        typeof raw === "string" &&
+        // A partial date ("2019", "2019-03") is already a string.
+        !/^\d{4}(-\d{2})?$/.test(raw)
       ) {
         const revived = new Date(raw);
         entry.value = isNaN(revived.getTime()) ? undefined : revived;

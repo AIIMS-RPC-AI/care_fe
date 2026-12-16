@@ -17,6 +17,7 @@ import { CardHandle } from "./CardHandle";
 import { useFormChrome } from "./chrome";
 import { useResponseScope } from "./engine/responseScope";
 import { useFormRenderer } from "./FormContext";
+import { isPairedGroup, PairedGroup } from "./PairedGroup";
 import { QuestionAnswerInput } from "./QuestionAnswerInput";
 import { RepeatingGroup } from "./RepeatingGroup";
 import { SectionCard } from "./SectionCard";
@@ -62,9 +63,11 @@ export const QuestionBlock = memo(function QuestionBlock(
   if (question.type === "group") {
     const Group = question.structured_type
       ? RegisteredGroupSlot
-      : question.repeats
-        ? RepeatingGroup
-        : SectionCard;
+      : isPairedGroup(question)
+        ? PairedGroup
+        : question.repeats
+          ? RepeatingGroup
+          : SectionCard;
     return wrap(
       <Group question={question} depth={depth} disabled={effectiveDisabled} />,
     );
